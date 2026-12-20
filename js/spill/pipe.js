@@ -8,10 +8,10 @@
   var H = 380;
   var GROUND = 352;
   var SLEIGH_X = 150;
-  var SLEIGH_Y = 62;
+  var SLEIGH_Y = 46;
   var GRAVITY = 620;
   var LIVES = 3;
-  var GIFT_HALF = 14; // halve bredden på gaven
+  var GIFT_HALF = 7; // hvor langt utenfor pipekanten gaven kan treffe og fortsatt telle
   var WALLS = ["#8c2f39", "#3d5a80", "#6b4f3a", "#2f6b4f", "#7a5c99", "#a0522d"];
 
   var canvas = document.getElementById("brett");
@@ -59,7 +59,7 @@
     var w = 100 + Math.random() * 60;
     var wall = 60 + Math.random() * 70;
     var roof = 28 + Math.random() * 20;
-    var cw = 34;
+    var cw = 30;
     var cx = x + w * (0.18 + Math.random() * 0.5);
     houses.push({
       x: x, w: w, wall: wall, roof: roof, cx: cx, cw: cw,
