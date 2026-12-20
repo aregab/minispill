@@ -1,4 +1,4 @@
-/* Pepperkakeregn – fang godbitene som ramler ned fra taket, unngå kullbitene. */
+/* Pepperkakeregn – godbiter faller ned på et snødekt tak, triller av kanten, og du fanger dem. */
 (function () {
   "use strict";
   var M = window.Minispill;
@@ -6,7 +6,16 @@
   var GAME = "fang";
   var W = 400;
   var H = 560;
-  var ROOF = 90; // høyden på taket øverst
+  // Saltaket: mønet (toppen) i midten og takskjegget (kantene) på hver side.
+  var RIDGE_X = W / 2;
+  var RIDGE_Y = 140;
+  var EAVE_L = 95;
+  var EAVE_R = W - 95;
+  var EAVE_Y = 215;
+  var SLOPE = (EAVE_Y - RIDGE_Y) / (RIDGE_X - EAVE_L);
+  var COS = 1 / Math.sqrt(1 + SLOPE * SLOPE);
+  var SIN = SLOPE * COS;
+  var R = 16; // radius på en godbit
   var GROUND = H - 24;
   var LIVES = 3;
 
@@ -69,17 +78,22 @@
     return Math.min(1, elapsed / 120);
   }
 
+  function roofY(x) {
+    return RIDGE_Y + Math.abs(x - RIDGE_X) * SLOPE;
+  }
+
   function spawn() {
     var bad = Math.random() < 0.12 + level() * 0.13;
     items.push({
-      x: 30 + Math.random() * (W - 60),
-      y: ROOF - 10,
-      vy: 0,
-      // Først sklir godbiten litt langs takkanten, så faller den.
-      slide: 0.25 + Math.random() * 0.35,
+      x: EAVE_L + 14 + Math.random() * (EAVE_R - EAVE_L - 28),
+      y: -20,
+      vx: 0,
+      vy: 60,
+      mode: "fall", // fall -> tak -> luft
+      grip: 0.35 + Math.random() * 0.4, // hvor mye snøen bremser (0 = glatt, 1 = står stille)
       bad: bad,
       icon: bad ? T.bad : T.good[Math.floor(Math.random() * T.good.length)],
-      rot: (Math.random() - 0.5) * 0.4,
+      rot: 0,
     });
   }
 
@@ -97,29 +111,70 @@
 
     // Kurven følger piltastene
     var dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-    if (dir) moveTo(basket.x + dir * (320 + 160 * lv) * dt);
+    if (dir) moveTo(basket.x + dir * (330 + 150 * lv) * dt);
 
     spawnIn -= dt;
     if (spawnIn <= 0) {
       spawn();
-      spawnIn = 1.15 - lv * 0.7 + Math.random() * 0.35;
+      spawnIn = 1.5 - lv * 0.85 + Math.random() * 0.5;
     }
 
-    var gravity = 260 + lv * 260;
+    var g = 520 + lv * 180;
+    var top = GROUND - 44;
     for (var i = items.length - 1; i >= 0; i--) {
       var it = items[i];
-      if (it.slide > 0) {
-        it.slide -= dt;
-        it.y += 18 * dt;
+
+      if (it.mode === "fall") {
+        // Faller fra himmelen ned på taket
+        it.vy += g * dt;
+        it.y += it.vy * dt;
+        if (it.y + R >= roofY(it.x)) {
+          it.mode = "tak";
+          it.y = roofY(it.x) - R;
+          // Lander den nesten på mønet, vipper den til en tilfeldig side.
+          it.side = Math.abs(it.x - RIDGE_X) < 4 ? (Math.random() < 0.5 ? -1 : 1) : it.x < RIDGE_X ? -1 : 1;
+          it.speed = 10 + Math.random() * 30;
+          it.wobble = 0.15 + Math.random() * 0.35; // ligger litt i ro i snøen først
+        }
         continue;
       }
+
+      if (it.mode === "tak") {
+        // Triller nedover taket. Snøen bremser, men vanskeligere nivå gir glattere tak.
+        if (it.wobble > 0) {
+          it.wobble -= dt;
+          it.rot = Math.sin(it.wobble * 30) * 0.15;
+          continue;
+        }
+        var acc = g * SIN * (1 - it.grip * (1 - lv * 0.5));
+        it.speed = Math.min(it.speed + acc * dt, 150 + lv * 110);
+        it.x += it.side * it.speed * COS * dt;
+        it.y = roofY(it.x) - R;
+        it.rot += (it.side * it.speed * dt) / R;
+        if (it.x <= EAVE_L || it.x >= EAVE_R) {
+          // Over takskjegget: nå faller den fritt
+          it.mode = "luft";
+          it.vx = it.side * it.speed * COS;
+          it.vy = it.speed * SIN;
+        }
+        continue;
+      }
+
+      // I lufta etter at den har trillet av taket
       var prevY = it.y;
-      it.vy = Math.min(it.vy + gravity * dt, 260 + lv * 260);
+      it.vy += g * dt;
+      it.x += it.vx * dt;
       it.y += it.vy * dt;
-      it.rot += dt * (it.bad ? 1 : 2);
+      it.rot += it.vx * dt * 0.04;
+      if (it.x < R) {
+        it.x = R;
+        it.vx = Math.abs(it.vx) * 0.5;
+      } else if (it.x > W - R) {
+        it.x = W - R;
+        it.vx = -Math.abs(it.vx) * 0.5;
+      }
 
       // Fanget?
-      var top = GROUND - 44;
       if (it.y >= top && prevY <= top + 22 && Math.abs(it.x - basket.x) < basket.w / 2 + 6) {
         items.splice(i, 1);
         if (it.bad) {
@@ -194,27 +249,67 @@
     g.addColorStop(1, "#2b4c6e");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
-
-    // Tak med takstein og snø
-    ctx.fillStyle = T.roof;
-    ctx.fillRect(0, 0, W, ROOF);
-    ctx.fillStyle = "rgba(0,0,0,.18)";
-    for (var y = 12; y < ROOF; y += 18)
-      for (var x = (y / 18) % 2 ? 0 : 20; x < W; x += 40) ctx.fillRect(x, y, 36, 3);
-    ctx.fillStyle = "#f4f8fb";
+    ctx.fillStyle = "#fdf3c4";
     ctx.beginPath();
-    ctx.moveTo(0, ROOF - 6);
-    for (x = 0; x <= W; x += 20) ctx.quadraticCurveTo(x + 10, ROOF + 10, x + 20, ROOF - 6);
-    ctx.lineTo(W, ROOF - 14);
-    ctx.lineTo(0, ROOF - 14);
+    ctx.arc(66, 62, 24, 0, Math.PI * 2);
     ctx.fill();
+
+    // Husvegg med vinduer
+    var wallL = EAVE_L + 22;
+    var wallR = EAVE_R - 22;
+    ctx.fillStyle = "#6b2a2a";
+    ctx.fillRect(wallL, EAVE_Y - 6, wallR - wallL, GROUND - EAVE_Y + 6);
+    ctx.fillStyle = "rgba(0,0,0,.18)";
+    for (var y = EAVE_Y + 10; y < GROUND; y += 16) ctx.fillRect(wallL, y, wallR - wallL, 2);
+    ctx.fillStyle = "#f2c14e";
+    ctx.fillRect(wallL + 18, EAVE_Y + 50, 30, 34);
+    ctx.fillRect(wallR - 48, EAVE_Y + 50, 30, 34);
+    ctx.fillStyle = "#3a1717";
+    ctx.fillRect(RIDGE_X - 18, GROUND - 70, 36, 70);
+    ctx.fillStyle = "#6b2a2a";
+    ctx.fillRect(wallL + 31, EAVE_Y + 50, 4, 34);
+    ctx.fillRect(wallR - 35, EAVE_Y + 50, 4, 34);
+
+    // Taket
+    ctx.fillStyle = T.roof;
+    ctx.beginPath();
+    ctx.moveTo(EAVE_L - 4, EAVE_Y + 14);
+    ctx.lineTo(RIDGE_X, RIDGE_Y + 14);
+    ctx.lineTo(EAVE_R + 4, EAVE_Y + 14);
+    ctx.lineTo(EAVE_R, EAVE_Y);
+    ctx.lineTo(RIDGE_X, RIDGE_Y);
+    ctx.lineTo(EAVE_L, EAVE_Y);
+    ctx.closePath();
+    ctx.fill();
+    // Tykt snølag på taket, med små klumper
+    ctx.strokeStyle = "#f4f8fb";
+    ctx.lineWidth = 9;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(EAVE_L - 2, EAVE_Y - 2);
+    ctx.lineTo(RIDGE_X, RIDGE_Y - 3);
+    ctx.lineTo(EAVE_R + 2, EAVE_Y - 2);
+    ctx.stroke();
+    ctx.fillStyle = "#f4f8fb";
+    [EAVE_L - 2, EAVE_R + 2].forEach(function (ex) {
+      // Snø som henger over kanten
+      ctx.beginPath();
+      ctx.arc(ex, EAVE_Y + 2, 6, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    // Pipe
+    ctx.fillStyle = "#5a3a2e";
+    ctx.fillRect(RIDGE_X + 34, RIDGE_Y - 22, 22, 44);
+    ctx.fillStyle = "#f4f8fb";
+    ctx.fillRect(RIDGE_X + 31, RIDGE_Y - 26, 28, 6);
 
     // Snø på bakken
     ctx.fillStyle = "#e9f1f7";
     ctx.fillRect(0, GROUND, W, H - GROUND);
 
     items.forEach(function (it) {
-      emoji(it.icon, it.x, it.y, 34, it.rot);
+      emoji(it.icon, it.x, it.y, R * 2.1, it.rot);
     });
 
     emoji(T.catcher, basket.x, GROUND - 26, 62);

@@ -12,6 +12,7 @@
   var boardEl = document.getElementById("brett");
   var keysEl = document.getElementById("tastatur");
   var msgEl = document.getElementById("melding");
+  var btnNext = document.getElementById("neste");
   var elScore = document.getElementById("poeng");
   var elStreak = document.getElementById("rekke");
   var elBest = document.getElementById("beste");
@@ -180,7 +181,8 @@
       done = true;
       nextReady = true;
       say(["Utrolig!", "Strålende!", "Flott!", "Bra!", "Godt jobbet!", "Puh, i siste liten!"][row - 1] +
-        " +" + gained + " poeng. Trykk Enter for neste ord.");
+        " +" + gained + " poeng.");
+      btnNext.hidden = false;
     } else if (row === TRIES) {
       done = true;
       nextReady = false;
@@ -200,6 +202,7 @@
 
   function nextWord() {
     nextReady = false;
+    btnNext.hidden = true;
     newWord();
   }
 
@@ -209,6 +212,8 @@
     void r.offsetWidth;
     r.classList.add("rist");
   }
+
+  btnNext.addEventListener("click", nextWord);
 
   newGame();
   M.renderList(listEl, GAME);

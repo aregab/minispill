@@ -11,6 +11,7 @@
   var SLEIGH_Y = 62;
   var GRAVITY = 620;
   var LIVES = 3;
+  var GIFT_HALF = 14; // halve bredden på gaven
   var WALLS = ["#8c2f39", "#3d5a80", "#6b4f3a", "#2f6b4f", "#7a5c99", "#a0522d"];
 
   var canvas = document.getElementById("brett");
@@ -58,7 +59,7 @@
     var w = 100 + Math.random() * 60;
     var wall = 60 + Math.random() * 70;
     var roof = 28 + Math.random() * 20;
-    var cw = 26;
+    var cw = 34;
     var cx = x + w * (0.18 + Math.random() * 0.5);
     houses.push({
       x: x, w: w, wall: wall, roof: roof, cx: cx, cw: cw,
@@ -143,8 +144,8 @@
       var result = null;
       for (var j = 0; j < houses.length && !result; j++) {
         var h = houses[j];
-        if (g.x >= h.cx + 2 && g.x <= h.cx + h.cw - 2 && g.y >= chimneyTop(h)) result = { hit: true, house: h };
-        else if (g.x >= h.cx - 6 && g.x <= h.cx + h.cw + 6 && g.y >= chimneyTop(h) + 4) result = { hit: false };
+        // Snilt treff: det holder at en bit av gaven treffer pipa, også kanten.
+        if (g.x >= h.cx - GIFT_HALF && g.x <= h.cx + h.cw + GIFT_HALF && g.y + GIFT_HALF >= chimneyTop(h) - 4) result = { hit: true, house: h };
         else if (g.x >= h.x && g.x <= h.x + h.w && g.y >= roofY(h, g.x)) result = { hit: false };
       }
       if (!result && g.y >= GROUND) result = { hit: false };
