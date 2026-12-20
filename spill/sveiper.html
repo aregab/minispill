@@ -28,11 +28,14 @@
             </div>
             <div class="stat"><small>Igjen</small><span id="igjen">0</span></div>
             <div class="stat"><small>Tid</small><span id="tid">0,0</span></div>
-            <button class="btn" id="flaggmodus" aria-pressed="false">Flagg</button>
             <button class="btn btn-primary" id="nytt">Nytt</button>
           </div>
+          <div class="modus" role="group" aria-label="Hva skjer når du trykker på en rute">
+            <button class="modus-knapp" id="modus-apne" aria-pressed="true"><span aria-hidden="true">👆</span> Åpne rute</button>
+            <button class="modus-knapp" id="modus-flagg" aria-pressed="false"><span aria-hidden="true" id="flagg-ikon">🎄</span> Merk kullbit</button>
+          </div>
           <div class="sveip-brett" id="brett" aria-label="Spillbrett"></div>
-          <p class="hjelp">Klikk for å åpne en rute. Tallet viser hvor mange kullbiter som ligger rundt. Høyreklikk, hold fingeren inne eller slå på «Flagg» for å merke en rute. Klikk på et tall når alle rundt er merket for å åpne resten. Første klikk er alltid trygt.</p>
+          <p class="hjelp">Velg <strong>Åpne rute</strong> eller <strong>Merk kullbit</strong> over brettet før du trykker. Tallet i en rute viser hvor mange kullbiter som ligger rundt den. Trykk på en merket rute igjen i merkemodus for å fjerne merket. Merkede ruter kan aldri åpnes ved et uhell. Du kan også holde fingeren inne på en rute, eller høyreklikke på PC, for å merke den. Trykker du på et tall der alle kullbitene rundt er merket, åpnes resten. Første trykk er alltid trygt.</p>
         </section>
 
         <aside class="sidepanel">
