@@ -14,6 +14,9 @@
 
   // Highscore-lister per spill. order "desc" = høyest er best, "asc" = lavest er best.
   var GAMES = {
+    ord: { order: "desc", unit: "points" },
+    fang: { order: "desc", unit: "points" },
+    pipe: { order: "desc", unit: "points" },
     slange: { order: "desc", unit: "points" },
     gaver: { order: "desc", unit: "points" },
     "sveiper-lett": { order: "asc", unit: "time" },
@@ -307,6 +310,34 @@
     }
   }
 
+  // ---------- Spillfliser på forsiden ----------
+  var GAME_LIST = [
+    { key: "ord", kind: "Ordspill" },
+    { key: "fang", kind: "Fang og unngå" },
+    { key: "pipe", kind: "Treff pipa" },
+    { key: "slange", kind: "Slangespill" },
+    { key: "gaver", kind: "Slå sammen" },
+    { key: "sveiper", kind: "Logikk" },
+  ];
+
+  function renderGameGrid() {
+    var grid = document.querySelector("[data-spillgrid]");
+    if (!grid) return;
+    grid.innerHTML = GAME_LIST.map(function (g) {
+      var t = theme.games[g.key];
+      var best = storageGet("best:" + g.key, 0);
+      return (
+        '<a class="flis" href="spill/' + g.key + '.html" style="--c:' + escapeHtml(t.color) + '">' +
+        '<span class="ikon" aria-hidden="true">' + t.icon + "</span>" +
+        '<span class="type">' + g.kind + "</span>" +
+        "<h2>" + escapeHtml(t.title) + "</h2>" +
+        (best ? '<span class="rekord">Din beste: ' + formatScore(g.key, best) + "</span>" : "") +
+        "</a>"
+      );
+    }).join("");
+  }
+
+  renderGameGrid();
   applyTexts();
   setupFalling();
   setupAds();

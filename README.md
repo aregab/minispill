@@ -1,9 +1,12 @@
 # Minispill med highscore
 
-En enkel nettside med tre julespill som kjører rett i nettleseren:
+En enkel nettside med seks julespill som kjører rett i nettleseren:
 
 | Spill | Type | Highscore |
 |---|---|---|
+| **Juleordet** | gjett et norsk juleord på fem bokstaver (grønn = riktig plass, gul = med i ordet) | poeng, flest ord på rad |
+| **Pepperkakeregn** | fang godbiter som ramler ned fra taket, unngå kullbiter | poeng |
+| **Pipeslipp** | fly over hustakene og slipp gaver ned pipa | poeng |
 | **Sledeslangen** | slangespill med reinsdyr og gaver | poeng |
 | **Gavestabelen** | slå sammen like gaver (2048-prinsippet) | poeng |
 | **Nissesveiperen** | finn trygge ruter uten å treffe kullbiter (minesveiper-prinsippet) | tid, egen liste for lett, middels og vanskelig |
@@ -99,4 +102,6 @@ Highscore-listene er felles for alle temaer.
 
 ## Legge til flere spill senere
 
-Et nytt spill trenger en side i `spill/`, et skript i `js/spill/`, tekster i hvert tema i `js/themes.js`, en linje i `GAMES` i `js/core.js` og et nytt navn i sjekken `scores_game_ok` i Supabase.
+Et nytt spill trenger en side i `spill/`, et skript i `js/spill/`, tekster i hvert tema i `js/themes.js`, en linje i `GAMES` og `GAME_LIST` i `js/core.js`, og et nytt navn i `scores_game_ok` i `supabase/oppsett.sql` (kjør filen på nytt i Supabase).
+
+Ordene i Juleordet ligger i `js/themes.js` under `ord.words`. Legg gjerne til flere, så lenge de har fem bokstaver. Spillet godtar alle gjetninger på fem bokstaver, fordi det ikke har en full norsk ordliste.

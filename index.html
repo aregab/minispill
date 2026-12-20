@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Julespill – gratis minispill med highscore</title>
+  <meta name="claude:search" content="En juleside med seks gratis minispill med topplister: ordgjetting, fang pepperkaker, slipp gaver ned pipa, slangespill, 2048-lignende og minesveiper-lignende. Mørk vinternatt med hus, måne og fallende snø, og fargerike spillfliser.">
   <meta name="description" content="Gratis minispill med juletema og highscore-liste. Spill rett i nettleseren, på mobil eller PC.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <div class="wrap">
@@ -16,29 +17,18 @@
     </header>
 
     <main>
-      <h1>Velkommen til <span data-site-name>Julespill</span></h1>
-      <p class="lead" data-tagline></p>
-
-      <section class="kort-grid" aria-label="Spill">
-        <a class="kort" href="spill/slange.html">
-          <div class="ikon" data-game-icon="slange"></div>
-          <h2 data-game-title="slange"></h2>
-          <p data-game-intro="slange"></p>
-          <span class="spill-knapp">Spill nå →</span>
-        </a>
-        <a class="kort" href="spill/gaver.html">
-          <div class="ikon" data-game-icon="gaver"></div>
-          <h2 data-game-title="gaver"></h2>
-          <p data-game-intro="gaver"></p>
-          <span class="spill-knapp">Spill nå →</span>
-        </a>
-        <a class="kort" href="spill/sveiper.html">
-          <div class="ikon" data-game-icon="sveiper"></div>
-          <h2 data-game-title="sveiper"></h2>
-          <p data-game-intro="sveiper"></p>
-          <span class="spill-knapp">Spill nå →</span>
-        </a>
+      <section class="hero">
+        <div class="mane" aria-hidden="true"></div>
+        <h1 data-site-name>Julespill</h1>
+        <p data-tagline></p>
+        <svg viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="rgba(255,255,255,.08)" d="M0 50 Q80 20 160 45 T320 40 T480 35 T600 45 V80 H0Z"/>
+          <path fill="#0d1b2a" fill-opacity=".9" d="M0 80 V60 h30 v-18 l22 -16 22 16 v18 h20 v-8 h8 v8 h40 v-26 l30 -20 30 20 v26 h24 v-14 l18 -12 18 12 v14 h40 v-22 l26 -18 26 18 v22 h30 v-10 h10 v10 h28 v-30 l32 -22 32 22 v30 h24 v-16 l20 -14 20 14 v16 h20 V80Z"/>
+          <path fill="#e9f1f7" d="M0 72 Q150 64 300 72 T600 70 V80 H0Z"/>
+        </svg>
       </section>
+
+      <section class="spillgrid" aria-label="Spill" data-spillgrid></section>
 
       <div class="annonse" data-plass="forside"></div>
     </main>
@@ -48,8 +38,8 @@
     </footer>
   </div>
 
-  <script src="js/config.js"></script>
-  <script src="js/themes.js"></script>
-  <script src="js/core.js"></script>
+  <script src="js/config.js?v=4"></script>
+  <script src="js/themes.js?v=4"></script>
+  <script src="js/core.js?v=4"></script>
 </body>
 </html>

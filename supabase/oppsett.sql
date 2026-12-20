@@ -1,5 +1,6 @@
 -- Highscore-tabell for minispill-siden.
 -- Kjør hele filen i Supabase: SQL Editor -> New query -> lim inn -> Run.
+-- Filen kan trygt kjøres på nytt når det kommer nye spill.
 
 create table if not exists public.scores (
   id uuid primary key default gen_random_uuid(),
@@ -9,7 +10,6 @@ create table if not exists public.scores (
   created_at timestamptz not null default now(),
 
   -- Enkle sperrer mot tull og juks
-  constraint scores_game_ok check (game in ('slange', 'gaver', 'sveiper-lett', 'sveiper-middels', 'sveiper-vanskelig')),
   constraint scores_name_ok check (char_length(btrim(name)) between 1 and 16),
   constraint scores_score_ok check (
     case
@@ -19,6 +19,10 @@ create table if not exists public.scores (
     end
   )
 );
+
+-- Listen over spill. Kjøres på nytt hver gang filen kjøres, så nye spill kommer med.
+alter table public.scores drop constraint if exists scores_game_ok;
+alter table public.scores add constraint scores_game_ok check (game in ('slange', 'gaver', 'sveiper-lett', 'sveiper-middels', 'sveiper-vanskelig', 'ord', 'fang', 'pipe'));
 
 create index if not exists scores_game_score_idx on public.scores (game, score);
 
