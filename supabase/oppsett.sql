@@ -1,0 +1,36 @@
+-- Highscore-tabell for minispill-siden.
+-- Kjør hele filen i Supabase: SQL Editor -> New query -> lim inn -> Run.
+
+create table if not exists public.scores (
+  id uuid primary key default gen_random_uuid(),
+  game text not null,
+  name text not null,
+  score integer not null,
+  created_at timestamptz not null default now(),
+
+  -- Enkle sperrer mot tull og juks
+  constraint scores_game_ok check (game in ('slange', 'gaver', 'sveiper-lett', 'sveiper-middels', 'sveiper-vanskelig')),
+  constraint scores_name_ok check (char_length(btrim(name)) between 1 and 16),
+  constraint scores_score_ok check (
+    case
+      when game like 'sveiper-%' then score between 1 and 3600000      -- tid i millisekunder, maks 1 time
+      when game = 'slange' then score between 10 and 4000 and score % 10 = 0
+      else score between 4 and 10000000
+    end
+  )
+);
+
+create index if not exists scores_game_score_idx on public.scores (game, score);
+
+-- Radnivå-sikkerhet: alle kan lese og legge til, ingen kan endre eller slette.
+alter table public.scores enable row level security;
+
+drop policy if exists "Alle kan lese highscore" on public.scores;
+create policy "Alle kan lese highscore" on public.scores
+  for select to anon, authenticated using (true);
+
+drop policy if exists "Alle kan sende inn highscore" on public.scores;
+create policy "Alle kan sende inn highscore" on public.scores
+  for insert to anon, authenticated with check (true);
+
+grant select, insert on public.scores to anon, authenticated;

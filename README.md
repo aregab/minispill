@@ -1,1 +1,102 @@
-# minispill
+# Minispill med highscore
+
+En enkel nettside med tre julespill som kjører rett i nettleseren:
+
+| Spill | Type | Highscore |
+|---|---|---|
+| **Sledeslangen** | slangespill med reinsdyr og gaver | poeng |
+| **Gavestabelen** | slå sammen like gaver (2048-prinsippet) | poeng |
+| **Nissesveiperen** | finn trygge ruter uten å treffe kullbiter (minesveiper-prinsippet) | tid, egen liste for lett, middels og vanskelig |
+
+Siden er ren HTML, CSS og JavaScript. Den trenger ingen byggesteg og ingen egen server, så den kan legges ut gratis hos Cloudflare Pages, Netlify eller Vercel.
+
+## Slik prøver du siden på din egen maskin
+
+Den enkleste måten er å dobbeltklikke på `index.html`. Alt virker da, bortsett fra at highscore bare lagres i nettleseren.
+
+## Filene
+
+```
+index.html            forsiden
+personvern.html       personvernerklæring (mal, må fylles ut)
+spill/                én side per spill
+css/style.css         utseende og farger per tema
+js/config.js          ← innstillingene du selv endrer (Supabase, reklame, tema)
+js/themes.js          tekster, navn og symboler for jul og påske
+js/core.js            felles kode: highscore, navnedialog, reklameplasser
+js/spill/*.js         selve spillene
+supabase/oppsett.sql  oppsett av highscore-databasen
+```
+
+---
+
+## Det du må gjøre selv
+
+### 1. Legg siden på nett (ca. 10 minutter, gratis)
+
+Jeg anbefaler **Cloudflare Pages**, fordi gratisversjonen ikke har tak på trafikk.
+
+1. Lag en gratis konto på [dash.cloudflare.com](https://dash.cloudflare.com/sign-up).
+2. Gå til **Workers & Pages** → **Create** → velg **Pages** → **Import an existing Git repository**.
+3. Koble til GitHub og velg repoet `minispill`.
+4. Velg grenen `main`. Under byggeinnstillinger: **Framework preset: None**, la **Build command** stå tom, og sett **Build output directory** til `/`.
+5. Trykk **Save and Deploy**. Etter et minutt får du en adresse som `minispill.pages.dev`.
+
+Hver gang noe endres på `main` i GitHub, oppdateres siden automatisk. Netlify og Vercel fungerer på samme måte: importer repoet, ingen byggekommando, publiser rotmappen.
+
+### 2. Felles highscore-liste med Supabase (ca. 10 minutter, gratis)
+
+Uten dette lagres highscore bare i nettleseren til hver enkelt spiller.
+
+1. Lag en gratis konto på [supabase.com](https://supabase.com) og trykk **New project**. Velg region **Europe (Frankfurt eller Stockholm)**, siden spillerne er i Norge.
+2. Åpne **SQL Editor** → **New query**, lim inn alt fra `supabase/oppsett.sql` og trykk **Run**.
+3. Gå til **Project Settings** → **API Keys** (eller **API**). Kopier **Project URL** og den offentlige nøkkelen (**publishable** eller **anon**).
+4. Lim dem inn i `js/config.js`:
+   ```js
+   supabase: {
+     url: "https://dittprosjekt.supabase.co",
+     anonKey: "sb_publishable_...",
+   },
+   ```
+5. Lagre filen i GitHub (du kan redigere den direkte på github.com). Siden oppdateres av seg selv.
+
+Den offentlige nøkkelen er laget for å ligge i nettsider, så den er trygg å dele. **Bruk aldri nøkkelen som heter `service_role` eller `secret`** i nettsiden.
+
+**Om juks:** Fordi spillene kjører i nettleseren, kan en teknisk flink person sende inn falske resultater. Databasen stopper de verste tilfellene, som umulige poengsummer og lange navn. Uønskede resultater sletter du i Supabase under **Table Editor** → `scores`. En sterkere sperre kan legges til senere hvis siden blir populær.
+
+### 3. Eget domene (valgfritt, ca. 100–200 kr i året)
+
+Kjøp et domene, for eksempel hos Domeneshop. I Cloudflare Pages velger du prosjektet → **Custom domains** → **Set up a custom domain** og følger stegene. Du trenger eget domene for å få AdSense.
+
+### 4. Reklame med Google AdSense (senere)
+
+1. Fyll ut `personvern.html` med navn, e-post og dato.
+2. Søk om AdSense på [adsense.google.com](https://adsense.google.com) når siden har eget domene og litt trafikk.
+3. Når siden er godkjent, slår du på samtykkemeldingen i AdSense under **Privacy & messaging** → **GDPR**. Den er gratis og oppfyller kravene i Norge og EU, så du trenger ikke lage en egen cookie-banner.
+4. Lag annonseenheter i AdSense, og fyll inn i `js/config.js`:
+   ```js
+   ads: {
+     enabled: true,
+     client: "ca-pub-1234567890123456",
+     slots: { forside: "1111111111", spill: "2222222222" },
+   },
+   ```
+5. AdSense ber deg også legge en `ads.txt`-fil i roten av siden. Lag filen i repoet med teksten de gir deg.
+
+Reklameplassene ligger under spillkortene på forsiden og under topplista på hver spillside. De er skjult så lenge reklame er slått av.
+
+---
+
+## Bytte tema til andre høytider
+
+Temaene ligger i `js/themes.js`, og farger per tema ligger øverst i `css/style.css`. Det finnes allerede et påsketema.
+
+- **Prøv et tema:** legg `?tema=paske` bak adressen, for eksempel `minispill.pages.dev/?tema=paske`.
+- **Bytt for hele siden:** endre `theme: "jul"` til `theme: "paske"` i `js/config.js`, og endre gjerne `siteName`.
+- **Nytt tema:** kopier `jul`-blokken i `js/themes.js`, gi den et nytt navn (f.eks. `halloween`), og legg til en fargeblokk `body[data-theme="halloween"]` i `css/style.css`.
+
+Highscore-listene er felles for alle temaer.
+
+## Legge til flere spill senere
+
+Et nytt spill trenger en side i `spill/`, et skript i `js/spill/`, tekster i hvert tema i `js/themes.js`, en linje i `GAMES` i `js/core.js` og et nytt navn i sjekken `scores_game_ok` i Supabase.
