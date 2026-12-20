@@ -168,6 +168,19 @@ h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin: 8px 0 4px; }
 .sveip-rute[data-n="7"] { color: #000; }
 .sveip-rute[data-n="8"] { color: #616161; }
 .nivaa { display: flex; gap: 6px; flex-wrap: wrap; }
+.sveip-brett { gap: 3px; }
+.sveip-rute { -webkit-touch-callout: none; font-size: clamp(.9rem, 4.2vw, 1.25rem); border-radius: 6px; }
+.sveip-brett.merkemodus { outline: 3px solid var(--accent2); outline-offset: 4px; border-radius: 6px; }
+.modus { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 480px; margin: 0 auto 12px; }
+.modus-knapp {
+  font: inherit; font-weight: 700; min-height: 48px; border-radius: 12px; cursor: pointer;
+  border: 2px solid var(--card-border); background: var(--bg); color: var(--muted);
+}
+.modus-knapp[aria-pressed="true"] { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+@media (max-width: 600px) {
+  .wrap { padding: 0 10px; }
+  .spill-flate { padding: 10px; border-radius: 14px; }
+}
 
 /* ---------- Fallende snø ---------- */
 .falling { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }

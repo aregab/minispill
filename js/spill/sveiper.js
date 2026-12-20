@@ -4,16 +4,19 @@
   var M = window.Minispill;
   var T = M.theme.games.sveiper;
 
+  // Høyst 10 kolonner, så rutene blir store nok å treffe med fingeren på mobil.
   var LEVELS = {
     lett: { label: "Lett", rows: 9, cols: 9, mines: 10 },
-    middels: { label: "Middels", rows: 12, cols: 12, mines: 24 },
-    vanskelig: { label: "Vanskelig", rows: 16, cols: 16, mines: 40 },
+    middels: { label: "Middels", rows: 14, cols: 10, mines: 22 },
+    vanskelig: { label: "Vanskelig", rows: 20, cols: 10, mines: 36 },
   };
 
   var boardEl = document.getElementById("brett");
   var elLeft = document.getElementById("igjen");
   var elTime = document.getElementById("tid");
-  var btnFlag = document.getElementById("flaggmodus");
+  var btnOpen = document.getElementById("modus-apne");
+  var btnFlag = document.getElementById("modus-flagg");
+  document.getElementById("flagg-ikon").textContent = T.flag;
   var elHsLevel = document.getElementById("hs-nivaa");
   var listEl = document.getElementById("hs-list");
 
@@ -35,7 +38,7 @@
     cells = [];
     boardEl.innerHTML = "";
     boardEl.style.gridTemplateColumns = "repeat(" + L.cols + ", 1fr)";
-    boardEl.style.maxWidth = Math.min(520, L.cols * 40) + "px";
+    boardEl.style.maxWidth = L.cols * 48 + "px";
     for (var r = 0; r < L.rows; r++) {
       for (var c = 0; c < L.cols; c++) {
         var b = document.createElement("button");
@@ -206,7 +209,7 @@
         p.flagged = true;
         if (navigator.vibrate) navigator.vibrate(30);
       }
-    }, 400);
+    }, 250);
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
     boardEl.addEventListener(ev, function () {
@@ -215,10 +218,14 @@
     });
   });
 
-  btnFlag.addEventListener("click", function () {
-    flagMode = !flagMode;
-    btnFlag.setAttribute("aria-pressed", String(flagMode));
-  });
+  function setMode(flag) {
+    flagMode = flag;
+    btnFlag.setAttribute("aria-pressed", String(flag));
+    btnOpen.setAttribute("aria-pressed", String(!flag));
+    boardEl.classList.toggle("merkemodus", flag);
+  }
+  btnOpen.addEventListener("click", function () { setMode(false); });
+  btnFlag.addEventListener("click", function () { setMode(true); });
 
   document.getElementById("nytt").addEventListener("click", newGame);
 
