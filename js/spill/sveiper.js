@@ -209,7 +209,7 @@
         p.flagged = true;
         if (navigator.vibrate) navigator.vibrate(30);
       }
-    }, 350);
+    }, 250);
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
     boardEl.addEventListener(ev, function () {
