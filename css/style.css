@@ -225,6 +225,8 @@ body[data-theme="paske"] .hero .mane { background: #ffd23f; box-shadow: 0 0 50px
 
 /* ---------- Juleordet ---------- */
 .ord-melding { min-height: 1.6em; text-align: center; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+.neste-knapp { display: block; margin: 0 auto 10px; min-height: 48px; padding: 8px 28px; font-size: 1.05rem; }
+.neste-knapp[hidden] { display: none; }
 .ord-brett { display: grid; gap: 6px; width: min(100%, 290px); margin: 0 auto 14px; }
 .ord-brett .ord-rad { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .ord-rute {
