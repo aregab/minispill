@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spill</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+  <link rel="stylesheet" href="../css/style.css?v=4">
+</head>
+<body data-game="pipe">
+  <div class="wrap">
+    <header class="topp">
+      <a class="logo" href="../index.html" data-site-name>Julespill</a>
+      <nav><a href="../index.html">Alle spill</a></nav>
+    </header>
+
+    <main>
+      <h1 data-game-title="pipe"></h1>
+      <p class="lead" data-game-intro="pipe"></p>
+
+      <div class="spill-layout">
+        <section class="spill-flate">
+          <div class="statuslinje">
+            <div class="stat"><small>Poeng</small><span id="poeng">0</span></div>
+            <div class="stat"><small>Bom igjen</small><span id="liv">❤️❤️❤️</span></div>
+            <div class="stat"><small>Din beste</small><span id="beste">0</span></div>
+            <button class="btn btn-primary" id="start">Start</button>
+          </div>
+          <canvas class="spill-canvas liggende" id="brett" aria-label="Spillbrett"></canvas>
+          <button class="btn btn-primary slipp-knapp" id="slipp">Slipp gave</button>
+          <p class="hjelp">Trykk på brettet, på knappen eller på mellomromstasten for å slippe en gave. Gaven faller rett ned, så slipp den når pipa er under sleden. Treff på rad gir bonus.</p>
+        </section>
+
+        <aside class="sidepanel">
+          <section class="panel">
+            <h2>Topp 10</h2>
+            <ol class="hs-list" id="hs-list"></ol>
+            <p class="hs-note"></p>
+          </section>
+          <div class="annonse panel" data-plass="spill"></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="bunn">
+      <a href="../index.html">Flere spill</a> · <a href="../personvern.html">Personvern</a>
+    </footer>
+  </div>
+
+  <script src="../js/config.js?v=4"></script>
+  <script src="../js/themes.js?v=4"></script>
+  <script src="../js/core.js?v=4"></script>
+  <script src="../js/spill/pipe.js?v=4"></script>
+</body>
+</html>
