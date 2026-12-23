@@ -9,6 +9,12 @@ window.MINISPILL_THEMES = {
     tagline: "Små spill med topplister. Utfordre familien mellom pepperkakene.",
     falling: "❄",
     games: {
+      slede: {
+        title: "Nissens sledetur",
+        icon: "🛷",
+        color: "#2b4c9e",
+        intro: "Fly nissens slede gjennom julenatta. Slipp pakkene i pipene som lyser, og styr unna kirketårn og luftballonger.",
+      },
       race: {
         title: "Pepperkakerace",
         icon: "🏎️",
