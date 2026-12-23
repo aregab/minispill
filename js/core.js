@@ -18,6 +18,7 @@
     ord: { order: "desc", unit: "points" },
     fang: { order: "desc", unit: "points" },
     pipe: { order: "desc", unit: "points" },
+    alpint: { order: "desc", unit: "meters" },
     slange: { order: "desc", unit: "points" },
     gaver: { order: "desc", unit: "points" },
     "sveiper-lett": { order: "asc", unit: "time" },
@@ -39,6 +40,9 @@
     }
     if (GAMES[game] && GAMES[game].unit === "time") {
       return (score / 1000).toFixed(1).replace(".", ",") + " s";
+    }
+    if (GAMES[game] && GAMES[game].unit === "meters") {
+      return Number(score).toLocaleString("nb-NO") + " m";
     }
     return Number(score).toLocaleString("nb-NO") + " p";
   }
@@ -326,6 +330,7 @@
   // ---------- Spillfliser på forsiden ----------
   var GAME_LIST = [
     { key: "race", kind: "Bilspill i 3D", image: "img/race.jpg" },
+    { key: "alpint", kind: "Skikjøring i 3D", image: "img/alpint.jpg" },
     { key: "ord", kind: "Ordspill" },
     { key: "fang", kind: "Fang og unngå" },
     { key: "pipe", kind: "Treff pipa" },

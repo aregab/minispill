@@ -26,7 +26,7 @@ alter table public.scores add constraint scores_score_ok check (
 
 -- Listen over spill. Kjøres på nytt hver gang filen kjøres, så nye spill kommer med.
 alter table public.scores drop constraint if exists scores_game_ok;
-alter table public.scores add constraint scores_game_ok check (game in ('slange', 'gaver', 'sveiper-lett', 'sveiper-middels', 'sveiper-vanskelig', 'ord', 'fang', 'pipe', 'race'));
+alter table public.scores add constraint scores_game_ok check (game in ('slange', 'gaver', 'sveiper-lett', 'sveiper-middels', 'sveiper-vanskelig', 'ord', 'fang', 'pipe', 'race', 'alpint'));
 
 create index if not exists scores_game_score_idx on public.scores (game, score);
 
