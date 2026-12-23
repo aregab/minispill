@@ -1,10 +1,11 @@
 # Minispill med highscore
 
-En enkel nettside med sju julespill som kjører rett i nettleseren:
+En enkel nettside med åtte julespill som kjører rett i nettleseren:
 
 | Spill | Type | Highscore |
 |---|---|---|
 | **Pepperkakerace** | bilspill i 3D: to runder gjennom godteriland mot tre motstandere | tid |
+| **Pakketårnet** | stabling i 3D: slipp pakker fra en ballong og bygg så høyt du klarer | høyde |
 | **Juleordet** | gjett et norsk juleord på fem bokstaver (grønn = riktig plass, gul = med i ordet) | poeng, flest ord på rad |
 | **Pepperkakeregn** | fang godbiter som ramler ned fra taket, unngå kullbiter | poeng |
 | **Pipeslipp** | fly over hustakene og slipp gaver ned pipa | poeng |
@@ -30,7 +31,8 @@ js/themes.js          tekster, navn og symboler for jul og påske
 js/core.js            felles kode: highscore, navnedialog, reklameplasser
 js/spill/*.js         selve spillene
 js/spill/race/*.js    banen, bilene, landskapet og lyden i Pepperkakerace
-js/vendor/            three.js (3D-grafikk, MIT-lisens), samlet i én fil
+js/spill/tarn/*.js    fysikken, pakkene, julebyen og lyden i Pakketårnet
+js/vendor/            three.js (3D-grafikk) og cannon-es (fysikk), begge med MIT-lisens
 img/                  bilde til spillflisen på forsiden
 supabase/oppsett.sql  oppsett av highscore-databasen
 ```
@@ -117,6 +119,13 @@ Mangler et spill i et tema, vises det ikke på forsiden når det temaet er på. 
 - **Endre banen:** punktene banen går gjennom ligger øverst i `js/spill/race/bane.js`. Hopp, turbofelt, godteri og kullbiter ligger i samme fil. Tidene på topplista kan ikke sammenlignes etter en slik endring.
 - **Endre farten:** se `TOP_SPEED` og `BOOST_SPEED` øverst i `js/spill/race.js`. `LAPS` er antall runder.
 - **Kvalitet:** spillet senker oppløsning og effekter av seg selv på trege maskiner.
+
+## Pakketårnet
+
+- **Vanskelighet:** `SWING` og `swingSpeed` i `js/spill/tarn.js` styrer hvor langt og fort pakkene svinger. Størrelsen på pakkene settes i `newGift`. `PERFECT` i `js/spill/tarn/fysikk.js` er hvor nær midten et perfekt treff må være.
+- **Når tårnet velter:** hver gang en pakke er landet, regnes tyngdepunktet ut for alt som ligger over hver pakke. Mangler det støtte ett sted, slippes alt over løs.
+- **Fysikkbiblioteket:** `js/vendor/cannon.min.js` er cannon-es 0.20.0, pakket med samme esbuild-kommando som under, men med `export * from "cannon-es";` som inngang og `--global-name=CANNON`.
+- **Prøve uten animasjon:** `spill/tarn.html?stille` tegner bare når `Pakketarn.debug.update(sekunder)` og `Pakketarn.debug.render()` kalles fra konsollen.
 
 ### Oppdatere three.js
 

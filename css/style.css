@@ -319,6 +319,59 @@ html.race-lås .wrap { z-index: 50; }
 .race-beste { margin: 0 0 8px; }
 @media (max-width: 600px) { .race-knapper { gap: 4px; } #race-stor { display: none; } }
 
+/* ---------- Pakketårnet ---------- */
+body[data-game="tarn"] .wrap { padding-top: env(safe-area-inset-top, 0px); padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
+.tarn-layout { grid-template-columns: minmax(0, 1fr); }
+.tarn-layout .sidepanel { grid-template-columns: minmax(0, 1fr); }
+.tarn {
+  position: relative; overflow: hidden; border-radius: 12px; background: #131c42; aspect-ratio: 16 / 10;
+  color: #fff; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  --topp: 0px; --bunn: 0px; --side: 0px;
+}
+@media (max-width: 600px) { .tarn { aspect-ratio: 3 / 4; } }
+.tarn.full {
+  position: fixed; inset: 0; z-index: 50; border-radius: 0; aspect-ratio: auto;
+  --topp: env(safe-area-inset-top, 0px); --bunn: env(safe-area-inset-bottom, 0px);
+  --side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+html.tarn-lås, html.tarn-lås body { overflow: hidden; }
+html.tarn-lås .wrap { z-index: 50; }
+.tarn > canvas { display: block; width: 100%; height: 100%; outline: 0; opacity: 0; transition: opacity .8s; }
+.tarn.klar > canvas { opacity: 1; }
+.tarn-trykk { position: absolute; inset: 0; touch-action: none; display: none; cursor: pointer; }
+.tarn.i-gang .tarn-trykk { display: block; }
+
+.tarn-hud { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; text-shadow: 0 2px 0 rgba(12,18,50,.6), 0 0 14px rgba(12,18,50,.6); }
+.tarn.i-gang .tarn-hud { opacity: 1; }
+.tarn-hud > * { position: absolute; }
+.tarn-hoyde { top: calc(12px + var(--topp)); left: calc(16px + var(--side)); line-height: 1; }
+.tarn-hoyde b { font-size: clamp(2.8rem, 12vw, 4.2rem); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.tarn-hoyde span { font-weight: 700; margin-left: 6px; }
+.tarn-liv { top: calc(72px + var(--topp)); left: calc(18px + var(--side)); display: flex; gap: 6px; }
+@media (min-width: 700px) { .tarn-liv { top: calc(88px + var(--topp)); } }
+.tarn-liv i { width: 24px; height: 22px; background: #ff3350; transition: transform .3s, background .3s; clip-path: path("M12 21.5C5 16 1 12 1 7.2 1 3.700 3.700 1 7 1c2 0 3.900 1 5 2.700C13.100 2 15 1 17 1c3.300 0 6 2.700 6 6.200C23 12 19 16 12 21.500z"); }
+.tarn-liv i.tapt { background: rgba(255,255,255,.28); transform: scale(.8); }
+.tarn-rop { left: 0; right: 0; top: 21%; text-align: center; font-size: clamp(2rem, 9.5vw, 4rem); font-weight: 900; line-height: 1; opacity: 0; }
+.tarn-rop.god { color: #ffd75e; }
+.tarn-rop.fare { color: #ff8a8a; }
+.tarn-rop.stor { color: #8dffb8; font-size: clamp(2.6rem, 13vw, 5.4rem); }
+.tarn-rop.vis { animation: tarn-rop 1.4s ease both; }
+@keyframes tarn-rop { 0% { opacity: 0; transform: scale(.5); } 14% { opacity: 1; transform: scale(1.12); } 24% { transform: scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-24px); } }
+@media (prefers-reduced-motion: reduce) { .tarn-rop.vis { animation-name: tarn-rop-rolig; } }
+@keyframes tarn-rop-rolig { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+.tarn-knapper { position: absolute; top: calc(12px + var(--topp)); right: calc(12px + var(--side)); display: flex; gap: 6px; }
+.tarn-knapper button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: rgba(16,24,64,.55); color: #fff; font-size: 1.15rem; line-height: 1; cursor: pointer; }
+.tarn-knapper button:focus-visible { outline: 3px solid var(--gold); }
+.tarn:not(.i-gang) .tarn-knapper, .tarn.ferdig .tarn-knapper { display: none; }
+.tarn-meny { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: flex-end; padding: 24px; text-align: center; }
+.tarn-meny[hidden] { display: none; }
+.tarn-meny .btn { min-height: 54px; min-width: 210px; font-size: 1.2rem; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+.tarn-meny h2 { font-size: 2.4rem; margin: 0; }
+.tarn-pause { justify-content: center; background: rgba(16,24,64,.7); }
+.tarn-beste { margin: 0 0 8px; }
+@media (max-width: 600px) { #tarn-stor { display: none; } }
+
 /* Bred flis for spillet i 3D */
 .flis.stor { grid-column: 1 / -1; min-height: clamp(170px, 42vw, 250px); background: #2a1650 center 60% / cover; }
 .flis.stor h2 { font-size: clamp(1.5rem, 6vw, 2.2rem); text-shadow: 0 2px 10px rgba(0,0,0,.7); }
