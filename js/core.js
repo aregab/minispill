@@ -14,6 +14,7 @@
 
   // Highscore-lister per spill. order "desc" = høyest er best, "asc" = lavest er best.
   var GAMES = {
+    slede: { order: "desc", unit: "points" },
     race: { order: "asc", unit: "clock" },
     ord: { order: "desc", unit: "points" },
     fang: { order: "desc", unit: "points" },
@@ -325,6 +326,7 @@
 
   // ---------- Spillfliser på forsiden ----------
   var GAME_LIST = [
+    { key: "slede", kind: "Flytur i 3D", image: "img/slede.jpg" },
     { key: "race", kind: "Bilspill i 3D", image: "img/race.jpg" },
     { key: "ord", kind: "Ordspill" },
     { key: "fang", kind: "Fang og unngå" },

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spill</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+  <link rel="stylesheet" href="../css/style.css?v=8">
+  <link rel="stylesheet" href="../css/slede.css?v=1">
+</head>
+<body data-game="slede">
+  <div class="wrap">
+    <header class="topp">
+      <a class="logo" href="../index.html" data-site-name>Julespill</a>
+      <nav><a href="../index.html">Alle spill</a></nav>
+    </header>
+
+    <main>
+      <h1 data-game-title="slede"></h1>
+      <p class="lead" data-game-intro="slede"></p>
+
+      <div class="spill-layout race-layout">
+        <section class="spill-flate">
+          <div class="race slede" id="slede">
+            <canvas id="brett" tabindex="-1" aria-label="Nissens slede over en snødekt by i 3D"></canvas>
+
+            <div class="race-hud">
+              <div class="slede-sum"><b id="slede-poeng">0</b><em id="slede-ganger"></em><div id="slede-rekke" title="Seks treff på rad gir stjerneskudd"></div></div>
+              <div class="slede-støv" id="slede-støv"><span>Stjernestøv</span><div><i id="slede-nivå"></i></div></div>
+              <div id="slede-tekster"></div>
+              <div class="slede-tips" id="slede-tips" role="status"></div>
+              <div class="race-rop" id="slede-rop" role="status"></div>
+            </div>
+
+            <div class="race-styr" id="slede-styr" aria-hidden="true"></div>
+            <button class="slede-slipp" id="slede-slipp" aria-label="Slipp pakke">🎁</button>
+
+            <div class="race-knapper">
+              <button id="slede-stopp" aria-label="Pause">⏸</button>
+              <button id="slede-lyd">🔊</button>
+              <button id="slede-stor" aria-label="Stort bilde av og på">⛶</button>
+            </div>
+
+            <div class="race-meny" id="slede-meny">
+              <button class="btn btn-primary" id="start">Spenner for reinsdyrene …</button>
+            </div>
+            <div class="race-meny race-pause" id="slede-pause" hidden>
+              <h2>Pause</h2>
+              <button class="btn btn-primary" id="slede-fortsett">Fortsett</button>
+              <button class="btn" id="slede-avslutt">Avslutt turen</button>
+            </div>
+          </div>
+          <p class="hjelp"><strong>Mobil:</strong> dra fingeren for å styre, og trykk på gaven for å slippe en pakke. <strong>PC:</strong> styr med musa og klikk, eller bruk piltastene og mellomrom. Ringen viser hvor pakken lander, og blir grønn når du treffer. Stjernestøvet minker hele tiden, men hver levering fyller på. Seks treff på rad gir stjerneskudd.</p>
+        </section>
+
+        <aside class="sidepanel">
+          <section class="panel">
+            <h2>Topp 10</h2>
+            <p class="race-beste">Din beste: <strong id="beste">–</strong></p>
+            <ol class="hs-list" id="hs-list"></ol>
+            <p class="hs-note"></p>
+          </section>
+          <div class="annonse panel" data-plass="spill"></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="bunn">
+      <a href="../index.html">Flere spill</a> · <a href="../personvern.html">Personvern</a>
+    </footer>
+  </div>
+
+  <script src="../js/config.js?v=8"></script>
+  <script src="../js/themes.js?v=8"></script>
+  <script src="../js/core.js?v=8"></script>
+  <script src="../js/vendor/three.min.js?v=188"></script>
+  <script src="../js/spill/slede/former.js?v=1"></script>
+  <script src="../js/spill/slede/slede.js?v=1"></script>
+  <script src="../js/spill/slede/verden.js?v=1"></script>
+  <script src="../js/spill/slede/lyd.js?v=1"></script>
+  <script src="../js/spill/slede.js?v=1"></script>
+</body>
+</html>

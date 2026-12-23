@@ -1,10 +1,11 @@
 # Minispill med highscore
 
-En enkel nettside med sju julespill som kjører rett i nettleseren:
+En enkel nettside med åtte julespill som kjører rett i nettleseren:
 
 | Spill | Type | Highscore |
 |---|---|---|
 | **Pepperkakerace** | bilspill i 3D: to runder gjennom godteriland mot tre motstandere | tid |
+| **Nissens sledetur** | flytur i 3D: styr sleden, slipp pakker i pipene som lyser, og unngå hindringer | poeng |
 | **Juleordet** | gjett et norsk juleord på fem bokstaver (grønn = riktig plass, gul = med i ordet) | poeng, flest ord på rad |
 | **Pepperkakeregn** | fang godbiter som ramler ned fra taket, unngå kullbiter | poeng |
 | **Pipeslipp** | fly over hustakene og slipp gaver ned pipa | poeng |
@@ -30,6 +31,7 @@ js/themes.js          tekster, navn og symboler for jul og påske
 js/core.js            felles kode: highscore, navnedialog, reklameplasser
 js/spill/*.js         selve spillene
 js/spill/race/*.js    banen, bilene, landskapet og lyden i Pepperkakerace
+js/spill/slede/*.js   byen, sleden og lyden i Nissens sledetur
 js/vendor/            three.js (3D-grafikk, MIT-lisens), samlet i én fil
 img/                  bilde til spillflisen på forsiden
 supabase/oppsett.sql  oppsett av highscore-databasen
@@ -117,6 +119,13 @@ Mangler et spill i et tema, vises det ikke på forsiden når det temaet er på. 
 - **Endre banen:** punktene banen går gjennom ligger øverst i `js/spill/race/bane.js`. Hopp, turbofelt, godteri og kullbiter ligger i samme fil. Tidene på topplista kan ikke sammenlignes etter en slik endring.
 - **Endre farten:** se `TOP_SPEED` og `BOOST_SPEED` øverst i `js/spill/race.js`. `LAPS` er antall runder.
 - **Kvalitet:** spillet senker oppløsning og effekter av seg selv på trege maskiner.
+
+## Nissens sledetur
+
+- **Vanskelighetsgrad:** i `step` i `js/spill/slede.js` står farten (`cruise`) og hvor fort stjernestøvet minker (`dust -=`). `RUSH_AT` er antall treff på rad som gir stjerneskudd.
+- **Hindringer:** kirke, gran, luftballong og «God jul»-portal ligger i `KINDS` i samme fil.
+- **Landskapet:** husene, skogen og elva lages i `js/spill/slede/verden.js`.
+- **Testing:** `spill/slede.html?debug` stopper bildeløkka og gir `window.sledeDebug`, så spillet kan kjøres trinn for trinn.
 
 ### Oppdatere three.js
 
