@@ -14,6 +14,7 @@
 
   // Highscore-lister per spill. order "desc" = høyest er best, "asc" = lavest er best.
   var GAMES = {
+    race: { order: "asc", unit: "clock" },
     ord: { order: "desc", unit: "points" },
     fang: { order: "desc", unit: "points" },
     pipe: { order: "desc", unit: "points" },
@@ -25,7 +26,17 @@
   };
   var LIST_SIZE = 10;
 
+  // Teksten til et spill. Spill som ikke er laget for alle temaer, bruker juleversjonen.
+  function gameTexts(key) {
+    return theme.games[key] || themes.jul.games[key];
+  }
+
   function formatScore(game, score) {
+    if (GAMES[game] && GAMES[game].unit === "clock") {
+      var cs = Math.floor(score / 10);
+      var sec = ((cs % 6000) / 100).toFixed(2).replace(".", ",");
+      return Math.floor(cs / 6000) + ":" + (sec.length < 5 ? "0" : "") + sec;
+    }
     if (GAMES[game] && GAMES[game].unit === "time") {
       return (score / 1000).toFixed(1).replace(".", ",") + " s";
     }
@@ -173,7 +184,8 @@
   }
 
   function showResult(opts) {
-    // opts: { game, score, title, text, listEl, onAgain, noSave }
+    // opts: { game, score, title, text, listEl, onAgain, onSaved, noSave }
+    // onSaved kalles etter lagring. Uten den starter spillet på nytt.
     return Highscore.top(opts.game)
       .catch(function () {
         return [];
@@ -226,7 +238,8 @@
               })
               .then(function () {
                 renderList(opts.listEl, opts.game, { name: name, score: opts.score });
-                close(true);
+                close(!opts.onSaved);
+                if (opts.onSaved) opts.onSaved();
               });
           });
         }
@@ -292,16 +305,16 @@
       el.textContent = theme.tagline;
     });
     document.querySelectorAll("[data-game-title]").forEach(function (el) {
-      el.textContent = theme.games[el.getAttribute("data-game-title")].title;
+      el.textContent = gameTexts(el.getAttribute("data-game-title")).title;
     });
     document.querySelectorAll("[data-game-icon]").forEach(function (el) {
-      el.textContent = theme.games[el.getAttribute("data-game-icon")].icon;
+      el.textContent = gameTexts(el.getAttribute("data-game-icon")).icon;
     });
     document.querySelectorAll("[data-game-intro]").forEach(function (el) {
-      el.textContent = theme.games[el.getAttribute("data-game-intro")].intro;
+      el.textContent = gameTexts(el.getAttribute("data-game-intro")).intro;
     });
     var page = document.body.getAttribute("data-game");
-    if (page) document.title = theme.games[page].title + " – " + (cfg.siteName || "Minispill");
+    if (page) document.title = gameTexts(page).title + " – " + (cfg.siteName || "Minispill");
     // Behold ?tema=... i lenker mellom sidene mens man tester.
     if (params.get("tema")) {
       document.querySelectorAll("a[href$='.html']").forEach(function (a) {
@@ -312,6 +325,7 @@
 
   // ---------- Spillfliser på forsiden ----------
   var GAME_LIST = [
+    { key: "race", kind: "Bilspill i 3D", image: "img/race.jpg" },
     { key: "ord", kind: "Ordspill" },
     { key: "fang", kind: "Fang og unngå" },
     { key: "pipe", kind: "Treff pipa" },
@@ -323,12 +337,15 @@
   function renderGameGrid() {
     var grid = document.querySelector("[data-spillgrid]");
     if (!grid) return;
-    grid.innerHTML = GAME_LIST.map(function (g) {
+    grid.innerHTML = GAME_LIST.filter(function (g) {
+      return theme.games[g.key]; // spillet finnes i dette temaet
+    }).map(function (g) {
       var t = theme.games[g.key];
       var best = storageGet("best:" + g.key, 0);
       return (
-        '<a class="flis" href="spill/' + g.key + '.html" style="--c:' + escapeHtml(t.color) + '">' +
-        '<span class="ikon" aria-hidden="true">' + t.icon + "</span>" +
+        '<a class="flis' + (g.image ? " stor" : "") + '" href="spill/' + g.key + '.html" style="--c:' + escapeHtml(t.color) +
+        (g.image ? ";background-image:url(" + g.image + ")" : "") + '">' +
+        (g.image ? "" : '<span class="ikon" aria-hidden="true">' + t.icon + "</span>") +
         '<span class="type">' + g.kind + "</span>" +
         "<h2>" + escapeHtml(t.title) + "</h2>" +
         (best ? '<span class="rekord">Din beste: ' + formatScore(g.key, best) + "</span>" : "") +

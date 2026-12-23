@@ -252,3 +252,77 @@ body[data-theme="paske"] .hero .mane { background: #ffd23f; box-shadow: 0 0 50px
 .farge-gronn { color: #2e9e4f; }
 .farge-gul { color: #d4a017; }
 @media (prefers-reduced-motion: reduce) { .ord-rute[data-state], .rist, .flis { animation: none; transition: none; } }
+
+/* ---------- Pepperkakerace ---------- */
+body[data-game="race"] .wrap { padding-top: env(safe-area-inset-top, 0px); padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
+.race-layout { grid-template-columns: minmax(0, 1fr); }
+.race-layout .sidepanel { grid-template-columns: minmax(0, 1fr); }
+.race {
+  position: relative; overflow: hidden; border-radius: 12px; background: #1b1038; aspect-ratio: 16 / 9;
+  color: #fff; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  --topp: 0px; --bunn: 0px; --side: 0px;
+}
+@media (max-width: 600px) { .race { aspect-ratio: 4 / 5; } }
+.race.full {
+  position: fixed; inset: 0; z-index: 50; border-radius: 0; aspect-ratio: auto;
+  --topp: env(safe-area-inset-top, 0px); --bunn: env(safe-area-inset-bottom, 0px);
+  --side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+html.race-lås, html.race-lås body { overflow: hidden; }
+html.race-lås .wrap { z-index: 50; }
+.race > canvas { display: block; width: 100%; height: 100%; outline: 0; opacity: 0; transition: opacity .8s; }
+.race.klar > canvas { opacity: 1; }
+
+.race-hud { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; text-shadow: 0 2px 0 rgba(40,8,50,.75), 0 0 12px rgba(40,8,50,.6); }
+.race.i-gang .race-hud { opacity: 1; }
+.race-hud > * { position: absolute; }
+.race-hud b { font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+.race-hud span { font-size: .85rem; font-weight: 700; }
+.race-hud i { font-style: normal; }
+.race-plassering { top: calc(12px + var(--topp)); left: calc(16px + var(--side)); }
+.race-plassering b { font-size: clamp(2.6rem, 9vw, 4rem); color: #ffd23f; }
+.race-klokke { top: calc(14px + var(--topp)); left: 50%; transform: translateX(-50%); text-align: center; }
+.race-klokke b { display: block; font-size: clamp(1.6rem, 6vw, 2.3rem); margin-bottom: 4px; }
+#race-kart { top: calc(64px + var(--topp)); right: calc(12px + var(--side)); width: clamp(84px, 20vw, 130px); height: auto; }
+.race-bunn { left: 50%; bottom: calc(16px + var(--bunn)); transform: translateX(-50%); text-align: center; }
+.race-kmt { font-weight: 700; font-size: .85rem; white-space: nowrap; }
+.race-kmt b { font-size: 1.9rem; }
+#race-sukker { display: flex; gap: 6px; justify-content: center; margin-bottom: 6px; }
+#race-sukker i { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #fff; background: rgba(40,8,50,.5); }
+#race-sukker i.pa { background: #ff3b7a; box-shadow: 0 0 12px #ff3b7a; }
+.race-rop { left: 0; right: 0; top: 24%; text-align: center; font-size: clamp(2.4rem, 11vw, 5rem); font-weight: 900; line-height: 1; opacity: 0; }
+.race-rop.vis { animation: race-rop 1.3s ease both; }
+@keyframes race-rop { 0% { opacity: 0; transform: scale(1.9); } 18% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: scale(.92); } }
+
+.race-styr { position: absolute; inset: 0; touch-action: none; display: none; }
+.race.i-gang .race-styr { display: block; }
+.race-styr span {
+  position: absolute; bottom: calc(26px + var(--bunn)); width: 84px; height: 84px; border-radius: 50%;
+  display: none; place-items: center; background: rgba(255,255,255,.14); border: 3px solid rgba(255,255,255,.55);
+}
+@media (pointer: coarse) { .race-styr span { display: grid; } }
+.race-styr span.trykt { background: rgba(255,59,122,.75); transform: scale(.94); }
+.race-styr svg { width: 46px; fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+#race-v { left: calc(18px + var(--side)); }
+#race-h { right: calc(18px + var(--side)); }
+
+.race-knapper { position: absolute; top: calc(12px + var(--topp)); right: calc(12px + var(--side)); display: flex; gap: 6px; }
+.race-knapper button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: rgba(40,8,50,.55); color: #fff; font-size: 1.15rem; line-height: 1; cursor: pointer; }
+.race-knapper button:focus-visible { outline: 3px solid var(--gold); }
+.race:not(.i-gang) .race-knapper { display: none; }
+
+.race-meny { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: flex-end; padding: 24px; text-align: center; }
+.race-meny[hidden] { display: none; }
+.race-meny .btn { min-height: 54px; min-width: 210px; font-size: 1.2rem; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+.race-meny h2 { font-size: 2.4rem; margin: 0; }
+.race-pause { justify-content: center; background: rgba(27,16,56,.7); }
+.race-beste { margin: 0 0 8px; }
+@media (max-width: 600px) { .race-knapper { gap: 4px; } #race-stor { display: none; } }
+
+/* Bred flis for spillet i 3D */
+.flis.stor { grid-column: 1 / -1; min-height: clamp(170px, 42vw, 250px); background: #2a1650 center 60% / cover; }
+.flis.stor h2 { font-size: clamp(1.5rem, 6vw, 2.2rem); text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+.flis.stor .type { opacity: 1; font-size: .85rem; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+.flis.stor .rekord { background: rgba(0,0,0,.55); }
+.flis.stor::after { left: 0; right: 0; top: auto; bottom: 0; height: 45%; background: linear-gradient(transparent, rgba(20,6,40,.8)); }
+.flis.stor > * { position: relative; z-index: 1; }

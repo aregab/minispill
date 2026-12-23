@@ -9,6 +9,12 @@ window.MINISPILL_THEMES = {
     tagline: "Små spill med topplister. Utfordre familien mellom pepperkakene.",
     falling: "❄",
     games: {
+      race: {
+        title: "Pepperkakerace",
+        icon: "🏎️",
+        color: "#e8538f",
+        intro: "Kjør pepperkakebilen to runder gjennom godteriland. Raskeste tid vinner.",
+      },
       ord: {
         title: "Juleordet",
         icon: "🔤",

@@ -1,9 +1,10 @@
 # Minispill med highscore
 
-En enkel nettside med seks julespill som kjører rett i nettleseren:
+En enkel nettside med sju julespill som kjører rett i nettleseren:
 
 | Spill | Type | Highscore |
 |---|---|---|
+| **Pepperkakerace** | bilspill i 3D: to runder gjennom godteriland mot tre motstandere | tid |
 | **Juleordet** | gjett et norsk juleord på fem bokstaver (grønn = riktig plass, gul = med i ordet) | poeng, flest ord på rad |
 | **Pepperkakeregn** | fang godbiter som ramler ned fra taket, unngå kullbiter | poeng |
 | **Pipeslipp** | fly over hustakene og slipp gaver ned pipa | poeng |
@@ -28,6 +29,9 @@ js/config.js          ← innstillingene du selv endrer (Supabase, reklame, tema
 js/themes.js          tekster, navn og symboler for jul og påske
 js/core.js            felles kode: highscore, navnedialog, reklameplasser
 js/spill/*.js         selve spillene
+js/spill/race/*.js    banen, bilene, landskapet og lyden i Pepperkakerace
+js/vendor/            three.js (3D-grafikk, MIT-lisens), samlet i én fil
+img/                  bilde til spillflisen på forsiden
 supabase/oppsett.sql  oppsett av highscore-databasen
 ```
 
@@ -105,3 +109,20 @@ Highscore-listene er felles for alle temaer.
 Et nytt spill trenger en side i `spill/`, et skript i `js/spill/`, tekster i hvert tema i `js/themes.js`, en linje i `GAMES` og `GAME_LIST` i `js/core.js`, og et nytt navn i `scores_game_ok` i `supabase/oppsett.sql` (kjør filen på nytt i Supabase).
 
 Ordene i Juleordet ligger i `js/themes.js` under `ord.words`. Legg gjerne til flere, så lenge de har fem bokstaver. Spillet godtar alle gjetninger på fem bokstaver, fordi det ikke har en full norsk ordliste.
+
+Mangler et spill i et tema, vises det ikke på forsiden når det temaet er på. Pepperkakerace finnes for eksempel bare i juletemaet.
+
+## Pepperkakerace
+
+- **Endre banen:** punktene banen går gjennom ligger øverst i `js/spill/race/bane.js`. Hopp, turbofelt, godteri og kullbiter ligger i samme fil. Tidene på topplista kan ikke sammenlignes etter en slik endring.
+- **Endre farten:** se `TOP_SPEED` og `BOOST_SPEED` øverst i `js/spill/race.js`. `LAPS` er antall runder.
+- **Kvalitet:** spillet senker oppløsning og effekter av seg selv på trege maskiner.
+
+### Oppdatere three.js
+
+`js/vendor/three.min.js` er hele three.js 0.188.0 pluss noen tillegg (listen står i `js/vendor/three-inngang.js`), felles for alle 3D-spill. Slik lages den på nytt, i en tom mappe med en kopi av `three-inngang.js`:
+
+```
+npm install three@0.188.0 esbuild
+npx esbuild three-inngang.js --bundle --minify --format=iife --global-name=THREE --target=es2020 --outfile=three.min.js
+```
