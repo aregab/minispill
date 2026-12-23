@@ -21,6 +21,12 @@ window.MINISPILL_THEMES = {
         color: "#e8538f",
         intro: "Kjør pepperkakebilen to runder gjennom godteriland. Raskeste tid vinner.",
       },
+      tarn: {
+        title: "Pakketårnet",
+        icon: "🎁",
+        color: "#23418f",
+        intro: "Slipp pakkene fra ballongen og bygg et tårn fra juletorget og opp til nordlyset. Høyest tårn vinner.",
+      },
       ord: {
         title: "Juleordet",
         icon: "🔤",
@@ -48,6 +54,15 @@ window.MINISPILL_THEMES = {
         sleigh: "🛷",
         puller: "🦌",
         gift: "🎁",
+      },
+      alpint: {
+        title: "Alpint i nordlys",
+        icon: "⛷️",
+        color: "#0f7f78",
+        intro: "Nissen har løst ut et snøskred! Kjør så langt du klarer, hopp, gjør triks og plukk gaver for å holde deg foran.",
+        jacket: "#d3122e",
+        pants: "#7a1020",
+        gifts: ["#d3122e", "#1f9a4a", "#2b62d9"],
       },
       slange: {
         title: "Sledeslangen",

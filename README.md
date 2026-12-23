@@ -1,11 +1,13 @@
 # Minispill med highscore
 
-En enkel nettside med åtte julespill som kjører rett i nettleseren:
+En enkel nettside med ti julespill som kjører rett i nettleseren:
 
 | Spill | Type | Highscore |
 |---|---|---|
+| **Alpint i nordlys** | endeløs skitur i 3D med hopp, triks og et snøskred i hælene | distanse i meter |
 | **Pepperkakerace** | bilspill i 3D: to runder gjennom godteriland mot tre motstandere | tid |
 | **Nissens sledetur** | flytur i 3D: styr sleden, slipp pakker i pipene som lyser, og unngå hindringer | poeng |
+| **Pakketårnet** | stabling i 3D: slipp pakker fra en ballong og bygg så høyt du klarer | høyde |
 | **Juleordet** | gjett et norsk juleord på fem bokstaver (grønn = riktig plass, gul = med i ordet) | poeng, flest ord på rad |
 | **Pepperkakeregn** | fang godbiter som ramler ned fra taket, unngå kullbiter | poeng |
 | **Pipeslipp** | fly over hustakene og slipp gaver ned pipa | poeng |
@@ -30,9 +32,11 @@ js/config.js          ← innstillingene du selv endrer (Supabase, reklame, tema
 js/themes.js          tekster, navn og symboler for jul og påske
 js/core.js            felles kode: highscore, navnedialog, reklameplasser
 js/spill/*.js         selve spillene
+js/spill/alpint.js    hele Alpint i nordlys (utseendet ligger i css/alpint.css)
 js/spill/race/*.js    banen, bilene, landskapet og lyden i Pepperkakerace
 js/spill/slede/*.js   byen, sleden og lyden i Nissens sledetur
-js/vendor/            three.js (3D-grafikk, MIT-lisens), samlet i én fil
+js/spill/tarn/*.js    fysikken, pakkene, julebyen og lyden i Pakketårnet
+js/vendor/            three.js (3D-grafikk) og cannon-es (fysikk), begge med MIT-lisens
 img/                  bilde til spillflisen på forsiden
 supabase/oppsett.sql  oppsett av highscore-databasen
 ```
@@ -112,7 +116,16 @@ Et nytt spill trenger en side i `spill/`, et skript i `js/spill/`, tekster i hve
 
 Ordene i Juleordet ligger i `js/themes.js` under `ord.words`. Legg gjerne til flere, så lenge de har fem bokstaver. Spillet godtar alle gjetninger på fem bokstaver, fordi det ikke har en full norsk ordliste.
 
-Mangler et spill i et tema, vises det ikke på forsiden når det temaet er på. Pepperkakerace finnes for eksempel bare i juletemaet.
+Mangler et spill i et tema, vises det ikke på forsiden når det temaet er på. Pepperkakerace og Alpint i nordlys finnes for eksempel bare i juletemaet.
+
+## Alpint i nordlys
+
+Alt ligger i `js/spill/alpint.js`. Endringer her gjør at gamle distanser ikke kan sammenlignes med nye.
+
+- **Farten:** `baseSpeed`. **Hvor fort skredet tar innpå:** `creep` i `update`. **Triks:** `TRICKS` og `TRICK_TIME`.
+- **Løypa:** `center` (svinger), `halfWidth` (bredde) og `height` (bakker). Trær, steiner, hopp og gaver plasseres i `Chunk.prototype.build`.
+- **Farger på jakke, bukse og gaver** ligger i `js/themes.js`.
+- Bildet på forsiden er `img/alpint.jpg` (1200 × 520).
 
 ## Pepperkakerace
 
@@ -126,6 +139,13 @@ Mangler et spill i et tema, vises det ikke på forsiden når det temaet er på. 
 - **Hindringer:** kirke, gran, luftballong og «God jul»-portal ligger i `KINDS` i samme fil.
 - **Landskapet:** husene, skogen og elva lages i `js/spill/slede/verden.js`.
 - **Testing:** `spill/slede.html?debug` stopper bildeløkka og gir `window.sledeDebug`, så spillet kan kjøres trinn for trinn.
+
+## Pakketårnet
+
+- **Vanskelighet:** `SWING` og `swingSpeed` i `js/spill/tarn.js` styrer hvor langt og fort pakkene svinger. Størrelsen på pakkene settes i `newGift`. `PERFECT` i `js/spill/tarn/fysikk.js` er hvor nær midten et perfekt treff må være.
+- **Når tårnet velter:** hver gang en pakke er landet, regnes tyngdepunktet ut for alt som ligger over hver pakke. Mangler det støtte ett sted, slippes alt over løs.
+- **Fysikkbiblioteket:** `js/vendor/cannon.min.js` er cannon-es 0.20.0, pakket med samme esbuild-kommando som under, men med `export * from "cannon-es";` som inngang og `--global-name=CANNON`.
+- **Prøve uten animasjon:** `spill/tarn.html?stille` tegner bare når `Pakketarn.debug.update(sekunder)` og `Pakketarn.debug.render()` kalles fra konsollen.
 
 ### Oppdatere three.js
 
