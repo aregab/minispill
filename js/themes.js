@@ -15,6 +15,12 @@ window.MINISPILL_THEMES = {
         color: "#e8538f",
         intro: "Kjør pepperkakebilen to runder gjennom godteriland. Raskeste tid vinner.",
       },
+      tarn: {
+        title: "Pakketårnet",
+        icon: "🎁",
+        color: "#23418f",
+        intro: "Slipp pakkene fra ballongen og bygg et tårn fra juletorget og opp til nordlyset. Høyest tårn vinner.",
+      },
       ord: {
         title: "Juleordet",
         icon: "🔤",

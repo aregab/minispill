@@ -15,6 +15,7 @@
   // Highscore-lister per spill. order "desc" = høyest er best, "asc" = lavest er best.
   var GAMES = {
     race: { order: "asc", unit: "clock" },
+    tarn: { order: "desc", unit: "height" },
     ord: { order: "desc", unit: "points" },
     fang: { order: "desc", unit: "points" },
     pipe: { order: "desc", unit: "points" },
@@ -39,6 +40,9 @@
     }
     if (GAMES[game] && GAMES[game].unit === "time") {
       return (score / 1000).toFixed(1).replace(".", ",") + " s";
+    }
+    if (GAMES[game] && GAMES[game].unit === "height") {
+      return (score / 100).toFixed(2).replace(".", ",") + " m";
     }
     return Number(score).toLocaleString("nb-NO") + " p";
   }
@@ -326,6 +330,7 @@
   // ---------- Spillfliser på forsiden ----------
   var GAME_LIST = [
     { key: "race", kind: "Bilspill i 3D", image: "img/race.jpg" },
+    { key: "tarn", kind: "Stabling i 3D", image: "img/tarn.jpg" },
     { key: "ord", kind: "Ordspill" },
     { key: "fang", kind: "Fang og unngå" },
     { key: "pipe", kind: "Treff pipa" },

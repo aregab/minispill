@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spill</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+  <link rel="stylesheet" href="../css/style.css?v=8">
+</head>
+<body data-game="tarn">
+  <div class="wrap">
+    <header class="topp">
+      <a class="logo" href="../index.html" data-site-name>Julespill</a>
+      <nav><a href="../index.html">Alle spill</a></nav>
+    </header>
+
+    <main>
+      <h1 data-game-title="tarn"></h1>
+      <p class="lead" data-game-intro="tarn"></p>
+
+      <div class="spill-layout tarn-layout">
+        <section class="spill-flate">
+          <div class="tarn" id="tarn">
+            <canvas id="brett" tabindex="-1" aria-label="Pakketårn i 3D"></canvas>
+            <div class="tarn-trykk" id="tarn-trykk"></div>
+
+            <div class="tarn-hud">
+              <div class="tarn-hoyde"><b id="tarn-hoyde">0,0</b><span>meter</span></div>
+              <div class="tarn-liv" id="tarn-liv" role="img"><i></i><i></i><i></i></div>
+              <div class="tarn-rop" id="tarn-rop" role="status"></div>
+            </div>
+
+            <div class="tarn-knapper">
+              <button id="tarn-stopp" aria-label="Pause">⏸</button>
+              <button id="tarn-lyd">🔊</button>
+              <button id="tarn-stor" aria-label="Stort bilde av og på">⛶</button>
+            </div>
+
+            <div class="tarn-meny" id="tarn-meny">
+              <button class="btn btn-primary" id="start" disabled>Pakker inn …</button>
+            </div>
+            <div class="tarn-meny tarn-pause" id="tarn-pause" hidden>
+              <h2>Pause</h2>
+              <button class="btn btn-primary" id="tarn-fortsett">Fortsett</button>
+              <button class="btn" id="tarn-avslutt">Avslutt</button>
+            </div>
+          </div>
+          <p class="hjelp">Trykk på skjermen eller mellomromstasten for å slippe pakken. Den faller rett ned, og det lysende feltet viser hvor den lander. Treffer du midt på, sitter pakken fast, og tre perfekte på rad gir et hjerte tilbake. Tårnet velter hvis det blir for skjevt, så rett det opp igjen underveis.</p>
+        </section>
+
+        <aside class="sidepanel">
+          <section class="panel">
+            <h2>Topp 10</h2>
+            <p class="tarn-beste">Din høyeste: <strong id="beste">–</strong></p>
+            <ol class="hs-list" id="hs-list"></ol>
+            <p class="hs-note"></p>
+          </section>
+          <div class="annonse panel" data-plass="spill"></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="bunn">
+      <a href="../index.html">Flere spill</a> · <a href="../personvern.html">Personvern</a>
+    </footer>
+  </div>
+
+  <script src="../js/config.js?v=8"></script>
+  <script src="../js/themes.js?v=8"></script>
+  <script src="../js/core.js?v=8"></script>
+  <script src="../js/vendor/three.min.js?v=188"></script>
+  <script src="../js/vendor/cannon.min.js?v=20"></script>
+  <script src="../js/spill/tarn/fysikk.js?v=8"></script>
+  <script src="../js/spill/tarn/pakker.js?v=8"></script>
+  <script src="../js/spill/tarn/verden.js?v=8"></script>
+  <script src="../js/spill/tarn/lyd.js?v=8"></script>
+  <script src="../js/spill/tarn.js?v=8"></script>
+</body>
+</html>
