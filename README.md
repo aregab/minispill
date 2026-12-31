@@ -123,7 +123,7 @@ Mangler et spill i et tema, vises det ikke på forsiden når det temaet er på. 
 Løypa følger formen, lengden (3442 m), fallhøyden (1023 m) og stedsnavnene til Stelvio i Bormio, men er en forenklet tolkning. Tidene på topplista kan ikke sammenlignes etter at løypa eller farten er endret.
 
 - **Løypa:** tabellen `KEYS` i `js/spill/utfor/bane.js` styrer fall, svinger, tverrhelling og bredde. Porter og hopp ligger i samme fil.
-- **Fart og styring:** ligger i `js/spill/utfor.js`. En bom på en port gir 3 sekunder tillegg.
+- **Fart og styring:** ligger i `js/spill/utfor.js`. Mobil: hold på siden du vil svinge mot. Bom på en port, eller rett gjennom et flagg, gir 3 sekunder tillegg.
 - **Løperen:** `js/spill/utfor/loper.js`. **Fjell, skog, nett og publikum:** `js/spill/utfor/verden.js`.
 - **Teste trinnvis:** åpne `spill/utfor.html?debug` og bruk `utforDebug` i konsollen. `utforDebug.auto(1)` lar løperen kjøre selv.
 - Bildet på forsiden er `img/utfor.jpg` (1200 × 520).

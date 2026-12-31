@@ -311,7 +311,7 @@
 
   // ---------- Tilstand ----------
   var G = 9.81, state = "ready"; // ready, countdown, running, paused, finished, over
-  var P, time = 0, shake = 0, count = 0, before = "running", firstRun = !M.storageGet("utfor-sett", false), black = 0;
+  var P, time = 0, shake = 0, count = 0, before = "running", firstRun = !M.storageGet("utfor-sett-2", false), black = 0;
   function reset() {
     P = { x: 0, d: 0.9, y: B.height(0, 0.9), v: 0, vy: 0, psi: 0, steer: 0, lean: 0, air: false, airT: 0, crash: 0, spin: 0, t: 0, pen: 0, gate: 0, missed: 0, split: 0, splits: [], part: -1, scrape: 0, maxV: 0, comp: 0, sy: 0, finT: 0, net: 0, jump: 0, grade: 0 };
     spray.clear();
@@ -338,6 +338,7 @@
     clearTimeout(popTimer);
     popTimer = setTimeout(function () { elPop.classList.remove("vis"); }, 1500);
   }
+  function sides(on) { sideL.classList.toggle("vis", on); sideR.classList.toggle("vis", on); }
   function hint(t) { if (t) elHint.textContent = t; elHint.classList.toggle("vis", !!t); }
   function total() { return state === "finished" ? P.time : Math.round((P.t + P.pen) * 1000); }
   function hud() {
@@ -400,7 +401,7 @@
       }
     } else black = Math.max(0, black - dt * 3);
 
-    P.steer = damp(P.steer, inp.x, 9, dt);
+    P.steer = damp(P.steer, inp.x, fingers.length ? 6.5 : 9, dt); // mykere inn i svingen med finger enn med taster
     var s = P.crash > 0 ? 0 : P.steer, as = Math.abs(s), course = Math.atan(B.lateral(P.d));
     var e = 1.2, sx = Math.sin(P.psi), cs = Math.cos(P.psi), h0 = B.height(P.x, P.d);
     var grade = (B.height(P.x + sx * e, P.d + cs * e) - B.height(P.x - sx * e, P.d - cs * e)) / (2 * e), ca = 1 / Math.sqrt(1 + grade * grade);
@@ -487,13 +488,23 @@
       if (g && P.d >= g.d) {
         var gu = B.across(P.x, g.d), flags = world.gates[P.gate];
         P.gate++;
+        var into = false;
         flags.forEach(function (f) {
-          if (Math.abs(gu - f.u) < 0.85 && P.y < B.height(P.x, g.d) + 1.4) { f.hit = 1; f.swing = 0; P.v *= 0.965; sound.flag(); shake = Math.max(shake, 0.25); }
+          var off = Math.abs(gu - f.u);
+          if (off > 0.85 || P.y > B.height(P.x, g.d) + 1.4) return;
+          // Skulderen borti flagget er lov. Rett gjennom flagget teller som bom.
+          if (off < 0.62) into = true;
+          f.hit = 1;
+          f.swing = 0;
+          P.v *= into ? 0.93 : 0.975;
+          sound.flag();
+          shake = Math.max(shake, into ? 0.5 : 0.25);
         });
-        if (Math.abs(gu - g.u) > g.open + 0.75 && P.crash <= 0) {
+        // Skiene må passere mellom de to innerste stengene
+        if (Math.abs(gu - g.u) > g.open && P.crash <= 0) {
           P.missed++;
           P.pen += 3;
-          popup("Bommet på porten", "+3 sekunder", "bak");
+          popup(into ? "Kjørte i porten" : "Bommet på porten", "+3 sekunder", "bak");
           sound.split(false);
         }
       }
@@ -518,6 +529,8 @@
         state = "finished";
         showSplit(B.splits.length);
         hint("");
+        sides(false);
+        release();
       } else if (firstRun) tutorial();
     }
 
@@ -534,11 +547,12 @@
 
   var touch = window.matchMedia("(pointer: coarse)").matches;
   function tutorial() {
-    if (P.t < 5) hint(touch ? "Dra fingeren sideveis for å svinge" : "Sving med ← →");
-    else if (P.t < 9.5) hint("Kjør mellom flaggene. Rett fram i hockey er raskest.");
+    sides(touch && P.t < 9.5);
+    if (P.t < 5) hint(touch ? "Hold på venstre eller høyre side for å svinge" : "Sving med ← →");
+    else if (P.t < 9.5) hint(touch ? "Kjør mellom flaggene. Slipp for å stå i hockey." : "Kjør mellom flaggene. Rett fram i hockey er raskest.");
     else if (P.t > 22 && P.t < 27) hint("Små, tidlige svinger holder farten oppe");
     else hint("");
-    if (P.t > 28) { firstRun = false; M.storageSet("utfor-sett", true); }
+    if (P.t > 28) { firstRun = false; M.storageSet("utfor-sett-2", true); }
   }
 
   function over() {
@@ -732,8 +746,7 @@
       world.wand.rotation.y = 0;
     }
     if (touch && small.matches) full(true);
-    drag.x0 = drag.x;
-    drag.steer = 0;
+    release();
     elCover.hidden = true;
     elHud.hidden = btnPause.hidden = btnAgain.hidden = false;
     last = performance.now();
@@ -762,39 +775,54 @@
   if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { onScreen = e[e.length - 1].isIntersecting; }).observe(stage);
 
   // ---------- Styring ----------
-  var keys = {}, drag = { id: null, x0: 0, y0: 0, x: 0, steer: 0, brake: 0 };
+  // Hold på venstre eller høyre side for å svinge. Nærmere kanten gir krappere sving.
+  // En finger på hver side bremser, og et sveip opp trykker hoppet.
+  var keys = {}, fingers = [], press = { steer: 0, brake: 0 }, sideL = $("side-v"), sideR = $("side-h");
   function input() {
     if (auto) return autopilot();
     var k = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
     if (keys.up) P.jump = 0.35;
-    return { x: k * 0.92 || drag.steer, brake: keys.down ? 1 : drag.brake };
+    return { x: k * 0.92 || press.steer, brake: keys.down ? 1 : press.brake };
   }
+  function readFingers() {
+    var f = fingers[fingers.length - 1], left = false, right = false, pull = 0;
+    fingers.forEach(function (q) {
+      if (q.v < 0) left = true; else right = true;
+      pull = Math.max(pull, smooth(80, 140, q.dy));
+    });
+    var both = left && right;
+    press.steer = !f || both ? 0 : (f.v < 0 ? -1 : 1) * (0.4 + 0.52 * Math.min(1, Math.abs(f.v)));
+    press.brake = both ? 1 : pull;
+    sideL.classList.toggle("pa", left);
+    sideR.classList.toggle("pa", right);
+  }
+  function place(f, e) {
+    var box = canvas.getBoundingClientRect();
+    f.v = ((e.clientX - box.left) / box.width) * 2 - 1;
+    f.dy = e.clientY - f.y0;
+    if (f.dy < -36) { P.jump = 0.45; f.y0 = e.clientY; f.dy = 0; }
+  }
+  function release() { fingers = []; readFingers(); }
   canvas.addEventListener("pointerdown", function (e) {
-    if ((state !== "running" && state !== "countdown") || drag.id !== null) return;
+    if (state !== "running" && state !== "countdown") return;
     e.preventDefault();
-    drag.id = e.pointerId;
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ikke støttet */ }
-    drag.x0 = drag.x = e.clientX;
-    drag.y0 = e.clientY;
-    drag.steer = drag.brake = 0;
+    var f = { id: e.pointerId, y0: e.clientY, v: 0, dy: 0 };
+    place(f, e);
+    fingers = fingers.filter(function (q) { return q.id !== f.id; }).concat(f);
+    readFingers();
   });
   canvas.addEventListener("pointermove", function (e) {
-    if (e.pointerId !== drag.id) return;
+    var f = fingers.filter(function (q) { return q.id === e.pointerId; })[0];
+    if (!f) return;
     e.preventDefault();
-    drag.x = e.clientX;
-    var reach = 74, dy = e.clientY - drag.y0;
-    if (drag.x - drag.x0 > reach) drag.x0 = drag.x - reach;
-    if (drag.x - drag.x0 < -reach) drag.x0 = drag.x + reach;
-    if (dy < -36) { P.jump = 0.45; drag.y0 = e.clientY; }
-    var v = (drag.x - drag.x0) / reach;
-    drag.steer = Math.sign(v) * Math.pow(Math.max(0, Math.abs(v) - 0.06) / 0.94, 1.25);
-    drag.brake = smooth(70, 130, dy);
+    place(f, e);
+    readFingers();
   });
-  ["pointerup", "pointercancel"].forEach(function (n) {
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) {
     canvas.addEventListener(n, function (e) {
-      if (e.pointerId !== drag.id) return;
-      drag.id = null;
-      drag.steer = drag.brake = 0;
+      fingers = fingers.filter(function (q) { return q.id !== e.pointerId; });
+      readFingers();
     });
   });
   stage.addEventListener("touchmove", function (e) { if (stage.classList.contains("full") || state === "running") e.preventDefault(); }, { passive: false });
@@ -816,7 +844,7 @@
     keys[k] = true;
   });
   document.addEventListener("keyup", function (e) { var k = KEY[e.key]; if (k) keys[k] = false; });
-  window.addEventListener("blur", function () { keys = {}; });
+  window.addEventListener("blur", function () { keys = {}; release(); });
 
   // Autopilot til testing: sikter mot ideallinja litt lenger framme
   var auto = 0;
@@ -830,7 +858,7 @@
   if (debug) {
     window.utforDebug = {
       get P() { return P; }, get state() { return state; }, set state(v) { state = v; }, start: start, tick: tick, resize: resize, render: render, renderer: renderer, world: world, skier: skier, scene: scene, camera: camera,
-      auto: function (v) { auto = v; }, drag: drag,
+      auto: function (v) { auto = v; }, press: press,
       jump: function (d) { P.d = d; P.x = B.toX(B.line(d), d); P.psi = Math.atan(B.lateral(d)); P.y = B.height(P.x, d); P.air = false; P.crash = 0; P.vy = -10; P.gate = B.gates.filter(function (g) { return g.d < d; }).length; P.split = B.splits.filter(function (s) { return s < d; }).length; camInit = true; },
     };
   } else requestAnimationFrame(frame);
