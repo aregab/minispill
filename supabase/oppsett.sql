@@ -18,6 +18,7 @@ alter table public.scores drop constraint if exists scores_score_ok;
 alter table public.scores add constraint scores_score_ok check (
   case
     when game like 'sveiper-%' then score between 1 and 3600000      -- tid i millisekunder, maks 1 time
+    when game like 'dam-%' then score between 3000 and 3600000      -- egen tenketid i millisekunder, maks 1 time
     when game = 'race' then score between 55000 and 3600000          -- tid i millisekunder, to runder
     when game = 'utfor' then score between 85000 and 3600000         -- tid i millisekunder
     when game = 'tarn' then score between 40 and 30000               -- høyde i centimeter
@@ -28,7 +29,7 @@ alter table public.scores add constraint scores_score_ok check (
 
 -- Listen over spill. Kjøres på nytt hver gang filen kjøres, så nye spill kommer med.
 alter table public.scores drop constraint if exists scores_game_ok;
-alter table public.scores add constraint scores_game_ok check (game in ('slange', 'gaver', 'sveiper-lett', 'sveiper-middels', 'sveiper-vanskelig', 'ord', 'fang', 'pipe', 'race', 'alpint', 'utfor', 'tarn', 'slede'));
+alter table public.scores add constraint scores_game_ok check (game in ('slange', 'gaver', 'sveiper-lett', 'sveiper-middels', 'sveiper-vanskelig', 'ord', 'fang', 'pipe', 'race', 'alpint', 'utfor', 'tarn', 'slede', 'dam-lett', 'dam-middels', 'dam-vanskelig'));
 
 create index if not exists scores_game_score_idx on public.scores (game, score);
 

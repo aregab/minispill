@@ -23,6 +23,9 @@
     pipe: { order: "desc", unit: "points" },
     slange: { order: "desc", unit: "points" },
     gaver: { order: "desc", unit: "points" },
+    "dam-lett": { order: "asc", unit: "clock" },
+    "dam-middels": { order: "asc", unit: "clock" },
+    "dam-vanskelig": { order: "asc", unit: "clock" },
     "sveiper-lett": { order: "asc", unit: "time" },
     "sveiper-middels": { order: "asc", unit: "time" },
     "sveiper-vanskelig": { order: "asc", unit: "time" },
@@ -331,6 +334,7 @@
 
   // ---------- Spillfliser på forsiden ----------
   var GAME_LIST = [
+    { key: "dam", kind: "Brettspill i 3D", image: "img/dam.jpg" },
     { key: "utfor", kind: "Utforrenn i 3D", image: "img/utfor.jpg" },
     { key: "slede", kind: "Flytur i 3D", image: "img/slede.jpg" },
     { key: "race", kind: "Bilspill i 3D", image: "img/race.jpg" },
