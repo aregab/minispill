@@ -132,7 +132,7 @@ Løypa følger formen, lengden (3442 m), fallhøyden (1023 m) og stedsnavnene ti
 
 ## Dam i hytta
 
-Reglene er vanlig dam på 8 × 8 ruter, slik [Store norske leksikon](https://snl.no/dam_-_brettspill) beskriver dem: man må slå når man kan, brikkene kan slå bakover, og damen går så langt hun vil. En brikke som kommer til siste rad midt i et slag og kan slå videre, blir først dame hvis den ender der. Uavgjort blir det når samme stilling kommer tre ganger, eller etter 20 trekk hver uten slag eller vanlige brikkeflytt.
+Reglene er engelsk dam (checkers) på 8 × 8 ruter: brikkene går og slår bare framover, og damen går ett felt om gangen i alle retninger. Man må slå når man kan, og fortsette så lenge det er mer å slå, men man velger selv hvilket slag. En brikke som når siste rad, blir dame, og da er trekket over. Uavgjort blir det når samme stilling kommer tre ganger, eller etter 40 trekk hver uten slag eller vanlige brikkeflytt.
 
 - **Vanskelighetsgrad:** `LEVELS` i `js/spill/dam/regler.js`. `depth` er hvor mange trekk fram motstanderen ser, `slip` hvor ofte den spiller uten å tenke, og `blur` hvor upresist den vurderer stillingen.
 - **Motstanderne:** navn og replikker ligger i `INFO` i `js/spill/dam/motstander.js`, og figurene bygges i `BUILD` i samme fil.

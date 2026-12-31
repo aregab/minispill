@@ -1,9 +1,9 @@
 /*
  * Dam i hytta: reglene og datamotstanderen. Har ingen grafikk, så filen kan også testes i Node.
  *
- * Vanlig dam på 8 x 8 ruter: brikker går skrått forover, men kan slå både forover og bakover.
- * Man må slå når man kan, og fortsette så lenge det er mer å slå. En dame går så langt hun vil.
- * Slåtte brikker blir liggende til trekket er ferdig, og kan ikke hoppes over to ganger.
+ * Engelsk dam (checkers) på 8 x 8 ruter: brikker går og slår bare skrått forover. En dame går og slår
+ * i alle retninger, men bare ett felt om gangen. Man må slå når man kan, og fortsette så lenge det er
+ * mer å slå med samme brikke. Kommer en brikke til siste rad, blir den dame og trekket er over.
  *
  * Brettet er 64 tall: 1 = spillerens brikke, 2 = spillerens dame, -1 og -2 = motstanderens, 0 = tomt.
  * Rute 0 er øverst til venstre. Spilleren (1) sitter nederst og går mot rad 0.
@@ -12,15 +12,15 @@
   "use strict";
 
   const DIRS = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
-  // RAY[rute][retning] = rutene bortover i den retningen
-  const RAY = [];
-  for (let s = 0; s < 64; s++) {
-    RAY.push(DIRS.map(([dr, dc]) => {
-      const out = [];
-      for (let r = (s >> 3) + dr, c = (s & 7) + dc; r >= 0 && c >= 0 && r < 8 && c < 8; r += dr, c += dc) out.push(r * 8 + c);
-      return out;
-    }));
-  }
+  // STEP[rute][retning] = naboruta, og JUMP = ruta bak den (-1 hvis den er utenfor brettet)
+  const reach = (n) => Array.from({ length: 64 }, (_, s) => DIRS.map(([dr, dc]) => {
+    const r = (s >> 3) + dr * n, c = (s & 7) + dc * n;
+    return r >= 0 && c >= 0 && r < 8 && c < 8 ? r * 8 + c : -1;
+  }));
+  const STEP = reach(1), JUMP = reach(2);
+  // Retningene en brikke kan gå: retning 0 og 1 er oppover, 2 og 3 er nedover
+  const first = (p) => (p === -1 ? 2 : 0);
+  const end = (p) => (p === 1 ? 2 : 4);
 
   function startBoard() {
     const b = new Int8Array(64);
@@ -33,42 +33,24 @@
     return b;
   }
 
-  // Alle hopp videre fra en rute. Finner de ingen, er slaget ferdig og legges i out.
-  function jumps(b, at, king, side, path, taken, out) {
+  const crowns = (p, to) => (p === 1 && to < 8) || (p === -1 && to > 55);
+
+  // Alle hopp videre fra en rute. Finnes det ingen, er slaget ferdig og legges i out.
+  function jumps(b, at, p, path, taken, out) {
     let found = false;
-    for (let d = 0; d < 4; d++) {
-      const ray = RAY[at][d];
-      let i = 0;
-      if (king) while (i < ray.length && b[ray[i]] === 0) i++;
-      if (i + 1 >= ray.length) continue;
-      const hit = ray[i];
-      if (b[hit] * side >= 0 || taken.includes(hit) || b[ray[i + 1]] !== 0) continue;
-      found = true;
-      taken.push(hit);
-      const lands = [];
-      for (let j = i + 1; j < ray.length && b[ray[j]] === 0; j++) {
-        lands.push(ray[j]);
-        if (!king) break;
-      }
-      // En dame må lande der hun kan slå videre, hvis det finnes en slik rute
-      const further = lands.length > 1 ? lands.filter((l) => canJump(b, l, side, taken)) : lands;
-      for (const l of further.length ? further : lands) {
-        path.push(l);
-        jumps(b, l, king, side, path, taken, out);
+    if (!taken.length || !crowns(p, at)) {
+      for (let d = first(p); d < end(p); d++) {
+        const hit = STEP[at][d], to = JUMP[at][d];
+        if (to < 0 || b[hit] * p >= 0 || b[to] !== 0 || taken.includes(hit)) continue;
+        found = true;
+        path.push(to);
+        taken.push(hit);
+        jumps(b, to, p, path, taken, out);
         path.pop();
+        taken.pop();
       }
-      taken.pop();
     }
     if (!found && taken.length) out.push({ from: path[0], path: path.slice(1), taken: taken.slice() });
-  }
-  function canJump(b, at, side, taken) {
-    for (let d = 0; d < 4; d++) {
-      const ray = RAY[at][d];
-      let i = 0;
-      while (i < ray.length && b[ray[i]] === 0) i++;
-      if (i + 1 < ray.length && b[ray[i]] * side < 0 && !taken.includes(ray[i]) && b[ray[i + 1]] === 0) return true;
-    }
-    return false;
   }
 
   // Lovlige trekk: { from, path: [ruter man lander på], taken: [ruter som slås] }
@@ -78,27 +60,20 @@
       const p = b[s];
       if (p * side <= 0) continue;
       b[s] = 0; // brikken står ikke i veien for seg selv
-      jumps(b, s, p === 2 || p === -2, side, [s], [], out);
+      jumps(b, s, p, [s], [], out);
       b[s] = p;
     }
     if (out.length) return out;
     for (let s = 0; s < 64; s++) {
       const p = b[s];
       if (p * side <= 0) continue;
-      const king = p === 2 || p === -2;
-      const from = king ? 0 : side > 0 ? 0 : 2, to = king ? 4 : from + 2;
-      for (let d = from; d < to; d++) {
-        const ray = RAY[s][d];
-        for (let j = 0; j < ray.length && b[ray[j]] === 0; j++) {
-          out.push({ from: s, path: [ray[j]], taken: [] });
-          if (!king) break;
-        }
+      for (let d = first(p); d < end(p); d++) {
+        const to = STEP[s][d];
+        if (to >= 0 && b[to] === 0) out.push({ from: s, path: [to], taken: [] });
       }
     }
     return out;
   }
-
-  const crowns = (p, to) => (p === 1 && to < 8) || (p === -1 && to > 55);
 
   // Gjør trekket på brettet og gir tilbake det som trengs for å angre det
   function play(b, m) {
@@ -127,7 +102,7 @@
       let v;
       if (p === 1) v = 100 + (7 - r) * 3 + mid + (r === 7 ? 9 : 0);
       else if (p === -1) v = 100 + r * 3 + mid + (r === 0 ? 9 : 0);
-      else v = 290 + mid + (r === 7 - c ? 12 : 0); // damen trives på den lange diagonalen
+      else v = 150 + mid * 2; // damen er sterkest midt på brettet
       if (p > 0) { sum += v; mine += v; } else { sum -= v; theirs += v; }
     }
     // Den som leder, tjener på å bytte brikker
