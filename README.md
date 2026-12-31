@@ -1,9 +1,10 @@
 # Minispill med highscore
 
-En enkel nettside med ti julespill som kjører rett i nettleseren:
+En enkel nettside med elleve julespill som kjører rett i nettleseren:
 
 | Spill | Type | Highscore |
 |---|---|---|
+| **Dam i hytta** | dam i 3D mot smånissen (lett), snømannen (middels) eller nissemor (vanskelig) | egen tenketid ved seier, egen liste per nivå |
 | **Utfor i Bormio** | realistisk utforrenn i 3D i en løype etter modell av Stelvio | tid |
 | **Pepperkakerace** | bilspill i 3D: to runder gjennom godteriland mot tre motstandere | tid |
 | **Nissens sledetur** | flytur i 3D: styr sleden, slipp pakker i pipene som lyser, og unngå hindringer | poeng |
@@ -32,6 +33,7 @@ js/config.js          ← innstillingene du selv endrer (Supabase, reklame, tema
 js/themes.js          tekster, navn og symboler for jul og påske
 js/core.js            felles kode: highscore, navnedialog, reklameplasser
 js/spill/*.js         selve spillene
+js/spill/dam/*.js     reglene, motstanderne, stua og lyden i Dam i hytta
 js/spill/utfor/*.js   løypa, løperen og fjellet i Utfor i Bormio
 js/spill/race/*.js    banen, bilene, landskapet og lyden i Pepperkakerace
 js/spill/slede/*.js   byen, sleden og lyden i Nissens sledetur
@@ -127,6 +129,14 @@ Løypa følger formen, lengden (3442 m), fallhøyden (1023 m) og stedsnavnene ti
 - **Løperen:** `js/spill/utfor/loper.js`. **Fjell, skog, nett og publikum:** `js/spill/utfor/verden.js`.
 - **Teste trinnvis:** åpne `spill/utfor.html?debug` og bruk `utforDebug` i konsollen. `utforDebug.auto(1)` lar løperen kjøre selv.
 - Bildet på forsiden er `img/utfor.jpg` (1200 × 520).
+
+## Dam i hytta
+
+Reglene er vanlig dam på 8 × 8 ruter, slik [Store norske leksikon](https://snl.no/dam_-_brettspill) beskriver dem: man må slå når man kan, brikkene kan slå bakover, og damen går så langt hun vil. En brikke som kommer til siste rad midt i et slag og kan slå videre, blir først dame hvis den ender der. Uavgjort blir det når samme stilling kommer tre ganger, eller etter 20 trekk hver uten slag eller vanlige brikkeflytt.
+
+- **Vanskelighetsgrad:** `LEVELS` i `js/spill/dam/regler.js`. `depth` er hvor mange trekk fram motstanderen ser, `slip` hvor ofte den spiller uten å tenke, og `blur` hvor upresist den vurderer stillingen.
+- **Motstanderne:** navn og replikker ligger i `INFO` i `js/spill/dam/motstander.js`, og figurene bygges i `BUILD` i samme fil.
+- **Testing:** `spill/dam.html?debug` stopper bildeløkka og gir `window.damDebug`.
 
 ## Pepperkakerace
 

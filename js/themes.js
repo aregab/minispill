@@ -9,6 +9,12 @@ window.MINISPILL_THEMES = {
     tagline: "Små spill med topplister. Utfordre familien mellom pepperkakene.",
     falling: "❄",
     games: {
+      dam: {
+        title: "Dam i hytta",
+        icon: "👑",
+        color: "#7a2a1c",
+        intro: "Spill dam ved kjøkkenbordet mot smånissen, snømannen eller nissemor. Velg vanskelighetsgrad og vinn på kortest mulig tenketid.",
+      },
       slede: {
         title: "Nissens sledetur",
         icon: "🛷",
