@@ -52,3 +52,10 @@ html.utf-las .wrap { z-index: 5; }
 .utf-scene.full .utf-bunn { bottom: calc(18px + env(safe-area-inset-bottom)); }
 .utf-scene.full .utf-split { top: calc(78px + max(14px, env(safe-area-inset-top))); }
 .utf-scene.full .utf-cover { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+
+/* Svingesidene: vises i starten av første tur og når du trykker */
+.utf-side { position: absolute; left: 0; top: 30%; bottom: 24%; width: 24%; display: flex; align-items: center; justify-content: center; font-size: 4.6rem; line-height: 1; opacity: 0; transition: opacity .18s; background: linear-gradient(90deg, rgba(255,255,255,.2), rgba(255,255,255,0)); pointer-events: none; }
+.utf-side.hoyre { left: auto; right: 0; background: linear-gradient(270deg, rgba(255,255,255,.2), rgba(255,255,255,0)); }
+.utf-side.vis { opacity: .6; }
+.utf-side.pa { opacity: .35; }
+.utf-side.vis.pa { opacity: 1; }
