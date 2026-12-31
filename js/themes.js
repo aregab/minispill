@@ -55,14 +55,11 @@ window.MINISPILL_THEMES = {
         puller: "🦌",
         gift: "🎁",
       },
-      alpint: {
-        title: "Alpint i nordlys",
+      utfor: {
+        title: "Utfor i Bormio",
         icon: "⛷️",
-        color: "#0f7f78",
-        intro: "Nissen har løst ut et snøskred! Kjør så langt du klarer, hopp, gjør triks og plukk gaver for å holde deg foran.",
-        jacket: "#d3122e",
-        pants: "#7a1020",
-        gifts: ["#d3122e", "#1f9a4a", "#2b62d9"],
+        color: "#1d4fa8",
+        intro: "Sett utfor i en løype etter modell av Stelvio i Bormio: 3442 meter lang, 1023 meter fall og fart på over 130 km/t. Hold linja og jag beste tid.",
       },
       slange: {
         title: "Sledeslangen",
@@ -125,6 +122,12 @@ window.MINISPILL_THEMES = {
         sleigh: "🧺",
         puller: "🐇",
         gift: "🥚",
+      },
+      utfor: {
+        title: "Utfor i Bormio",
+        icon: "⛷️",
+        color: "#1d4fa8",
+        intro: "Sett utfor i en løype etter modell av Stelvio i Bormio: 3442 meter lang, 1023 meter fall og fart på over 130 km/t. Hold linja og jag beste tid.",
       },
       slange: {
         title: "Kyllingtoget",

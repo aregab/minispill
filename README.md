@@ -4,7 +4,7 @@ En enkel nettside med ti julespill som kjører rett i nettleseren:
 
 | Spill | Type | Highscore |
 |---|---|---|
-| **Alpint i nordlys** | endeløs skitur i 3D med hopp, triks og et snøskred i hælene | distanse i meter |
+| **Utfor i Bormio** | realistisk utforrenn i 3D i en løype etter modell av Stelvio | tid |
 | **Pepperkakerace** | bilspill i 3D: to runder gjennom godteriland mot tre motstandere | tid |
 | **Nissens sledetur** | flytur i 3D: styr sleden, slipp pakker i pipene som lyser, og unngå hindringer | poeng |
 | **Pakketårnet** | stabling i 3D: slipp pakker fra en ballong og bygg så høyt du klarer | høyde |
@@ -32,7 +32,7 @@ js/config.js          ← innstillingene du selv endrer (Supabase, reklame, tema
 js/themes.js          tekster, navn og symboler for jul og påske
 js/core.js            felles kode: highscore, navnedialog, reklameplasser
 js/spill/*.js         selve spillene
-js/spill/alpint.js    hele Alpint i nordlys (utseendet ligger i css/alpint.css)
+js/spill/utfor/*.js   løypa, løperen og fjellet i Utfor i Bormio
 js/spill/race/*.js    banen, bilene, landskapet og lyden i Pepperkakerace
 js/spill/slede/*.js   byen, sleden og lyden i Nissens sledetur
 js/spill/tarn/*.js    fysikken, pakkene, julebyen og lyden i Pakketårnet
@@ -116,16 +116,17 @@ Et nytt spill trenger en side i `spill/`, et skript i `js/spill/`, tekster i hve
 
 Ordene i Juleordet ligger i `js/themes.js` under `ord.words`. Legg gjerne til flere, så lenge de har fem bokstaver. Spillet godtar alle gjetninger på fem bokstaver, fordi det ikke har en full norsk ordliste.
 
-Mangler et spill i et tema, vises det ikke på forsiden når det temaet er på. Pepperkakerace og Alpint i nordlys finnes for eksempel bare i juletemaet.
+Mangler et spill i et tema, vises det ikke på forsiden når det temaet er på. Pepperkakerace finnes for eksempel bare i juletemaet.
 
-## Alpint i nordlys
+## Utfor i Bormio
 
-Alt ligger i `js/spill/alpint.js`. Endringer her gjør at gamle distanser ikke kan sammenlignes med nye.
+Løypa følger formen, lengden (3442 m), fallhøyden (1023 m) og stedsnavnene til Stelvio i Bormio, men er en forenklet tolkning. Tidene på topplista kan ikke sammenlignes etter at løypa eller farten er endret.
 
-- **Farten:** `baseSpeed`. **Hvor fort skredet tar innpå:** `creep` i `update`. **Triks:** `TRICKS` og `TRICK_TIME`.
-- **Løypa:** `center` (svinger), `halfWidth` (bredde) og `height` (bakker). Trær, steiner, hopp og gaver plasseres i `Chunk.prototype.build`.
-- **Farger på jakke, bukse og gaver** ligger i `js/themes.js`.
-- Bildet på forsiden er `img/alpint.jpg` (1200 × 520).
+- **Løypa:** tabellen `KEYS` i `js/spill/utfor/bane.js` styrer fall, svinger, tverrhelling og bredde. Porter og hopp ligger i samme fil.
+- **Fart og styring:** ligger i `js/spill/utfor.js`. En bom på en port gir 3 sekunder tillegg.
+- **Løperen:** `js/spill/utfor/loper.js`. **Fjell, skog, nett og publikum:** `js/spill/utfor/verden.js`.
+- **Teste trinnvis:** åpne `spill/utfor.html?debug` og bruk `utforDebug` i konsollen. `utforDebug.auto(1)` lar løperen kjøre selv.
+- Bildet på forsiden er `img/utfor.jpg` (1200 × 520).
 
 ## Pepperkakerace
 
