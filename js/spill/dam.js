@@ -7,7 +7,7 @@
   const { rules, sound, at, PIECE_H } = Dam;
   const V = T3.Vector3;
   const YOU = 1, FOE = -1;
-  const QUIET_LIMIT = 40; // så mange trekk på rad uten slag eller brikkeflytt gir uavgjort (20 hver)
+  const QUIET_LIMIT = 80; // så mange trekk på rad uten slag eller brikkeflytt gir uavgjort (40 hver)
   const LABEL = { lett: "Lett", middels: "Middels", vanskelig: "Vanskelig" };
 
   const $ = (id) => document.getElementById(id);
@@ -387,7 +387,7 @@
     $("dam-sluttittel").textContent = winner ? foe.info.name + " vant" : "Uavgjort";
     $("dam-sluttekst").textContent = winner
       ? (count(YOU) ? "Du hadde ingen lovlige trekk igjen." : "Alle brikkene dine er spist opp.")
-      : quiet >= QUIET_LIMIT ? "Det gikk 20 trekk hver uten at noe ble slått." : "Den samme stillingen kom opp tre ganger.";
+      : quiet >= QUIET_LIMIT ? "Det gikk 40 trekk hver uten at noe ble slått." : "Den samme stillingen kom opp tre ganger.";
     $("dam-slutt").hidden = false;
     $("dam-igjen").focus();
   }
